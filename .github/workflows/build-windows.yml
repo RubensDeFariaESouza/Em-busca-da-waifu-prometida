@@ -3,16 +3,20 @@ name: Build Windows Launcher and Game
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - "Launcher/**"
-      - ".github/workflows/build-windows.yml"
+    branches:
+      - main
+      - master
 
 permissions:
   contents: read
 
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-windows:
+    name: Build launcher and game (.exe)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,6 +39,7 @@ jobs:
       - name: Check required project files
         shell: bash
         run: |
+          set -euo pipefail
           test -f Launcher/project.godot
           test -f Launcher/Jogo/project.godot
           test -f Launcher/export_presets.cfg
@@ -43,16 +48,22 @@ jobs:
       - name: Import game project
         run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher/Jogo --quit
 
-      - name: Export game
+      - name: Export game Windows x64
         run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher/Jogo --export-release "Windows Desktop" Launcher/Jogo/MeuJogo.exe
+
+      - name: Verify game executable
+        run: test -s Launcher/Jogo/MeuJogo.exe
 
       - name: Import launcher project
         run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher --quit
 
-      - name: Export launcher
+      - name: Export launcher Windows x64
         run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher --export-release "Windows Desktop" Launcher/MeuJogoLauncher.exe
 
-      - name: Assemble Windows package
+      - name: Verify launcher executable
+        run: test -s Launcher/MeuJogoLauncher.exe
+
+      - name: Assemble complete Windows package
         shell: bash
         run: |
           set -euo pipefail
@@ -62,10 +73,10 @@ jobs:
           cd dist
           zip -qr MeuJogo_Windows_x64.zip MeuJogo
 
-      - name: Upload Windows package
+      - name: Upload both executables and game files
         uses: actions/upload-artifact@v4
         with:
           name: MeuJogo-Windows-x64
           path: dist/MeuJogo_Windows_x64.zip
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
