@@ -31,6 +31,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick fontconfig unzip zip rsync
 
+      - name: Clean previous published files (preserve backups)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Remove only generated/publication folders. Never touch backup/.
+          rm -rf -- "atualizacao" "baixar aqui"
+          mkdir -p -- "atualizacao" "baixar aqui" "backup"
+
       - name: Download Godot 4.8 and Windows export templates
         shell: bash
         run: |
@@ -52,12 +60,19 @@ jobs:
           archive="$(find . -maxdepth 1 -type f -iname '*.zip' -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
           if [[ -n "$archive" ]]; then
             echo "ZIP selecionado: $archive"
+            # Validate the archive before extracting it.
+            unzip -tq "$archive"
             unzip -oq "$archive" -d "$GITHUB_WORKSPACE"
           else
             echo "Nenhum ZIP na raiz; usando os arquivos já presentes no repositório."
           fi
+          # Do not remove the input ZIP until extraction and project validation pass.
           test -f Launcher/project.godot
           test -f Launcher/Jogo/project.godot
+          if [[ -n "$archive" ]]; then
+            rm -f -- "$archive"
+            echo "ZIP de entrada removido após extração e validação."
+          fi
 
       - name: Install maintained launcher updater
         shell: bash
