@@ -1,28 +1,32 @@
-name: Windows - Build Launcher and Game
+name: Destiny Bond - Build, Update and Backup
 
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'atualizacao/**'
+      - 'baixar aqui/**'
+      - 'backup/**'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: windows-build-${{ github.ref }}
+  group: destiny-bond-windows-build
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Validate, export and package
+    name: Compile launcher and game, publish update
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install image and font validation tools
+      - name: Install tools
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick fontconfig unzip zip rsync
@@ -33,80 +37,63 @@ jobs:
           set -euo pipefail
           VERSION="4.8-stable"
           mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v$VERSION_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
           unzip -oq "$HOME/godot/godot.zip" -d "$HOME/godot"
-          chmod +x "$HOME/godot/Godot_v${VERSION}_linux.x86_64"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_export_templates.tpz" -o "$HOME/godot/templates.tpz"
+          chmod +x "$HOME/godot/Godot_v$VERSION_linux.x86_64"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v$VERSION_export_templates.tpz" -o "$HOME/godot/templates.tpz"
           mkdir -p "$HOME/godot/templates"
           unzip -oq "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
           cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
 
-      - name: Extract latest uploaded project ZIP
+      - name: Extract newest uploaded project ZIP
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          archives=(MeuJogo_Launcher_*.zip)
-          if (( ${#archives[@]} )); then
-            archive="$(ls -t "${archives[@]}" | head -n 1)"
+          archive="$(find . -maxdepth 1 -type f -iname '*.zip' -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          if [[ -n "$archive" ]]; then
             echo "ZIP selecionado: $archive"
             unzip -oq "$archive" -d "$GITHUB_WORKSPACE"
           else
-            echo "Nenhum ZIP na raiz; usando arquivos do repositório."
+            echo "Nenhum ZIP na raiz; usando os arquivos já presentes no repositório."
           fi
+          test -f Launcher/project.godot
+          test -f Launcher/Jogo/project.godot
 
-      - name: Locate launcher and game projects
-        id: paths
+      - name: Install maintained launcher updater
         shell: bash
         run: |
           set -euo pipefail
-          LAUNCHER="$GITHUB_WORKSPACE/Launcher"
-          GAME="$LAUNCHER/Jogo"
-          test -f "$LAUNCHER/project.godot" || { echo "ERRO: Launcher/project.godot não encontrado"; find . -name project.godot -print; exit 1; }
-          test -f "$GAME/project.godot" || { echo "ERRO: Launcher/Jogo/project.godot não encontrado"; find . -name project.godot -print; exit 1; }
-          echo "launcher=$LAUNCHER" >> "$GITHUB_OUTPUT"
-          echo "game=$GAME" >> "$GITHUB_OUTPUT"
-          echo "Launcher: $LAUNCHER"
-          echo "Jogo: $GAME"
+          mkdir -p Launcher/scripts
+          cp .github/launcher-updater.gd Launcher/scripts/launcher.gd
+          test -s Launcher/scripts/launcher.gd
 
-      - name: Diagnose and repair mislabeled image files
+      - name: Validate and repair PNG assets
         shell: bash
         run: |
           set -euo pipefail
           while IFS= read -r -d '' file; do
-            description="$(file -b "$file")"
-            echo "$file -> $description"
-            if [[ "$file" == *.png ]]; then
-              if identify "$file" >/dev/null 2>&1; then
-                format="$(identify -format '%m' "$file" 2>/dev/null | head -n 1)"
-                if [[ "$format" != "PNG" ]]; then
-                  echo "Convertendo imagem $format para PNG: $file"
-                  temp="${file}.converted.png"
-                  convert "$file" "$temp"
-                  mv "$temp" "$file"
-                fi
-              else
-                echo "ERRO: imagem ilegível/corrompida: $file"
-                exit 1
+            if identify "$file" >/dev/null 2>&1; then
+              format="$(identify -format '%m' "$file" 2>/dev/null | head -n 1)"
+              if [[ "$format" != "PNG" ]]; then
+                temp="$file.converted.png"
+                convert "$file" "$temp"
+                mv "$temp" "$file"
               fi
+            else
+              echo "ERRO: imagem PNG inválida: $file"
+              exit 1
             fi
-          done < <(find Launcher -type f \( -iname '*.png' \) -print0)
+          done < <(find Launcher -type f -iname '*.png' -print0)
 
       - name: Validate custom font
         shell: bash
         run: |
           set -euo pipefail
-          FONT="$(find Launcher/Jogo -type f -iname 'VCR_OSD_MONO_1.001.ttf' -print -quit)"
-          if [[ -z "$FONT" ]]; then
-            echo "ERRO: VCR_OSD_MONO_1.001.ttf não foi encontrado no projeto do jogo."
-            find Launcher/Jogo -type f | sort | head -200
-            exit 1
-          fi
-          echo "Fonte encontrada: $FONT"
-          file "$FONT"
-          fc-scan "$FONT" >/dev/null || { echo "ERRO: o arquivo da fonte não é um TTF válido."; exit 1; }
+          FONT="$(find Launcher -type f -iname 'VCR_OSD_MONO_1.001.ttf' -print -quit)"
+          test -n "$FONT" || { echo "ERRO: fonte VCR_OSD_MONO_1.001.ttf não encontrada."; exit 1; }
+          fc-scan "$FONT" >/dev/null
 
-      - name: Prepare export presets
+      - name: Prepare Windows export presets
         shell: bash
         run: |
           set -euo pipefail
@@ -119,49 +106,81 @@ jobs:
               printf '\nbinary_format/embed_pck=true\n' >> "$preset"
             fi
           done
-          mkdir -p "$GITHUB_WORKSPACE/dist/package/Jogo"
+          mkdir -p dist/package/Jogo
 
       - name: Import game project
-        shell: bash
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "${{ steps.paths.outputs.game }}" --quit
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "$GITHUB_WORKSPACE/Launcher/Jogo" --quit
 
-      - name: Export game EXE
-        shell: bash
+      - name: Export game executable
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.game }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/Jogo/MeuJogo.exe"
-          test -s "$GITHUB_WORKSPACE/dist/package/Jogo/MeuJogo.exe"
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "$GITHUB_WORKSPACE/Launcher/Jogo" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/Jogo/MeuJogo.exe"
+          test -s dist/package/Jogo/MeuJogo.exe
 
       - name: Import launcher project
-        shell: bash
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "${{ steps.paths.outputs.launcher }}" --quit
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "$GITHUB_WORKSPACE/Launcher" --quit
 
-      - name: Export launcher EXE
-        shell: bash
+      - name: Export standalone launcher executable
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.launcher }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
-          test -s "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
-
-      - name: Assemble and verify complete Windows package
-        shell: bash
-        run: |
-          set -euo pipefail
-          rsync -a --exclude='.godot/' Launcher/Jogo/ dist/package/Jogo/
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
           test -s dist/package/MeuJogoLauncher.exe
-          test -s dist/package/Jogo/MeuJogo.exe
-          echo "Executáveis e arquivos PCK:"
-          find dist/package -maxdepth 2 -type f \( -iname '*.exe' -o -iname '*.pck' \) -printf '%P (%s bytes)\\n'
-          echo "Pacote pronto: launcher e pasta Jogo ficam juntos."
 
-      - name: Upload Windows package
+      - name: Assemble versioned update, launcher and backup
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(tr -d '\r\n ' < versao.txt)"
+          test -n "$VERSION"
+          mkdir -p "atualizacao" "baixar aqui" "backup"
+          cp dist/package/MeuJogoLauncher.exe "baixar aqui/MeuJogoLauncher.exe"
+          cp dist/package/Jogo/MeuJogo.exe "atualizacao/MeuJogo.exe"
+          printf '%s\n' "$VERSION" > "atualizacao/versao.txt"
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path("atualizacao")
+          version = pathlib.Path("versao.txt").read_text(encoding="utf-8").strip()
+          files = []
+          for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "manifest.json"):
+              data = path.read_bytes()
+              files.append({
+                  "path": path.relative_to(root).as_posix(),
+                  "size": len(data),
+                  "sha256": hashlib.sha256(data).hexdigest()
+              })
+          files.sort(key=lambda item: item["path"] == "versao.txt")
+          manifest = {"product": "Destiny Bond", "version": version, "files": files}
+          (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Manifesto gerado para Destiny Bond " + version + ": " + str(len(files)) + " arquivos")
+          PY
+          printf '%s\n' "$VERSION" > dist/package/Jogo/versao.txt
+          (
+            cd dist/package
+            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_$VERSION_Windows_x64.zip" MeuJogoLauncher.exe Jogo
+          )
+
+      - name: Publish folders to repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "baixar aqui" atualizacao backup
+          if git diff --cached --quiet; then
+            echo "Nenhum arquivo novo para publicar."
+          else
+            git commit -m "release: Destiny Bond $(tr -d '\r\n ' < versao.txt)"
+            git push
+          fi
+
+      - name: Upload build package as an additional artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MeuJogo-Windows-x64
+          name: Destiny-Bond-Windows-x64
           path: dist/package/
           if-no-files-found: error
           retention-days: 90
