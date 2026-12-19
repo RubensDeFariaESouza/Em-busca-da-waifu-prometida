@@ -1,0 +1,21 @@
+{
+  "product": "Destiny Bond",
+  "version": "1.0",
+  "files": [
+    {
+      "path": "MeuJogo.exe",
+      "size": 104403968,
+      "sha256": "4fe5b5b35d3711482d7c1c1738a2a7dcb4ce253c30fc3e2b5f285e54cc291ce2"
+    },
+    {
+      "path": "MeuJogo.pck",
+      "size": 241528,
+      "sha256": "2fada88c9b493dbc0c5dc74170541597440851497dd38e20001199564c3ac81f"
+    },
+    {
+      "path": "versao.txt",
+      "size": 4,
+      "sha256": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+    }
+  ]
+}
