@@ -241,7 +241,11 @@ func _on_update_file_received(result: int, response_code: int, _headers: PackedS
         return
 
     var expected_hash := str(entry.get("sha256", ""))
-    if body.sha256_text().to_lower() != expected_hash.to_lower():
+    var hashing := HashingContext.new()
+    hashing.start(HashingContext.HASH_SHA256)
+    hashing.update(body)
+    var actual_hash := hashing.finish().hex_encode()
+    if actual_hash.to_lower() != expected_hash.to_lower():
         _update_failed("A verificação de segurança falhou para " + relative_path + ".")
         return
 
