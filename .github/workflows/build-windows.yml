@@ -160,7 +160,7 @@ jobs:
           printf '%s\n' "$VERSION" > dist/package/Jogo/versao.txt
           (
             cd dist/package
-            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_$VERSION_Windows_x64.zip" MeuJogoLauncher.exe Jogo
+            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_"$VERSION"_Windows_x64.zip" MeuJogoLauncher.exe Jogo
           )
 
       - name: Publish folders to repository
