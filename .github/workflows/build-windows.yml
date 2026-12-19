@@ -1,11 +1,9 @@
-name: Build Windows Launcher and Game
+name: Windows - Build Launcher and Game
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,89 +13,146 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-windows:
-    name: Build launcher and game (.exe)
+  build:
+    name: Validate, export and package
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download Godot and export templates
+      - name: Install image and font validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick fontconfig unzip zip rsync
+
+      - name: Download Godot 4.8 and Windows export templates
         shell: bash
         run: |
           set -euo pipefail
           VERSION="4.8-stable"
-          GODOT_DIR="$HOME/godot"
-          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.8.stable"
-          mkdir -p "$GODOT_DIR" "$TEMPLATE_DIR"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_linux.x86_64.zip" -o "$GODOT_DIR/godot.zip"
-          unzip -q "$GODOT_DIR/godot.zip" -d "$GODOT_DIR"
-          chmod +x "$GODOT_DIR/Godot_v${VERSION}_linux.x86_64"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_export_templates.tpz" -o "$GODOT_DIR/templates.tpz"
-          mkdir -p "$GODOT_DIR/templates"
-          unzip -q "$GODOT_DIR/templates.tpz" -d "$GODOT_DIR/templates"
-          cp -a "$GODOT_DIR/templates/templates/." "$TEMPLATE_DIR/"
+          mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
+          unzip -oq "$HOME/godot/godot.zip" -d "$HOME/godot"
+          chmod +x "$HOME/godot/Godot_v${VERSION}_linux.x86_64"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_export_templates.tpz" -o "$HOME/godot/templates.tpz"
+          mkdir -p "$HOME/godot/templates"
+          unzip -oq "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
+          cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
 
-      - name: Extract uploaded project ZIP if present
+      - name: Extract latest uploaded project ZIP
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
           archives=(MeuJogo_Launcher_*.zip)
-          if (( ${#archives[@]} > 0 )); then
-            newest="$(ls -t "${archives[@]}" | head -n 1)"
-            echo "Extraindo projeto: $newest"
-            unzip -oq "$newest" -d "$GITHUB_WORKSPACE"
+          if (( ${#archives[@]} )); then
+            archive="$(ls -t "${archives[@]}" | head -n 1)"
+            echo "ZIP selecionado: $archive"
+            unzip -oq "$archive" -d "$GITHUB_WORKSPACE"
           else
-            echo "Nenhum ZIP de projeto na raiz; usando os arquivos já extraídos."
+            echo "Nenhum ZIP na raiz; usando arquivos do repositório."
           fi
 
-      - name: Check required project files
+      - name: Locate launcher and game projects
+        id: paths
         shell: bash
         run: |
           set -euo pipefail
-          test -f Launcher/project.godot
-          test -f Launcher/Jogo/project.godot
-          test -f Launcher/export_presets.cfg
-          test -f Launcher/Jogo/export_presets.cfg
+          LAUNCHER="$GITHUB_WORKSPACE/Launcher"
+          GAME="$LAUNCHER/Jogo"
+          test -f "$LAUNCHER/project.godot" || { echo "ERRO: Launcher/project.godot não encontrado"; find . -name project.godot -print; exit 1; }
+          test -f "$GAME/project.godot" || { echo "ERRO: Launcher/Jogo/project.godot não encontrado"; find . -name project.godot -print; exit 1; }
+          echo "launcher=$LAUNCHER" >> "$GITHUB_OUTPUT"
+          echo "game=$GAME" >> "$GITHUB_OUTPUT"
+          echo "Launcher: $LAUNCHER"
+          echo "Jogo: $GAME"
+
+      - name: Diagnose and repair mislabeled image files
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            description="$(file -b "$file")"
+            echo "$file -> $description"
+            if [[ "$file" == *.png ]]; then
+              if identify "$file" >/dev/null 2>&1; then
+                format="$(identify -format '%m' "$file" 2>/dev/null | head -n 1)"
+                if [[ "$format" != "PNG" ]]; then
+                  echo "Convertendo imagem $format para PNG: $file"
+                  temp="${file}.converted.png"
+                  convert "$file" "$temp"
+                  mv "$temp" "$file"
+                fi
+              else
+                echo "ERRO: imagem ilegível/corrompida: $file"
+                exit 1
+              fi
+            fi
+          done < <(find Launcher -type f \( -iname '*.png' \) -print0)
+
+      - name: Validate custom font
+        shell: bash
+        run: |
+          set -euo pipefail
+          FONT="$(find Launcher/Jogo -type f -iname 'VCR_OSD_MONO_1.001.ttf' -print -quit)"
+          if [[ -z "$FONT" ]]; then
+            echo "ERRO: VCR_OSD_MONO_1.001.ttf não foi encontrado no projeto do jogo."
+            find Launcher/Jogo -type f | sort | head -200
+            exit 1
+          fi
+          echo "Fonte encontrada: $FONT"
+          file "$FONT"
+          fc-scan "$FONT" >/dev/null || { echo "ERRO: o arquivo da fonte não é um TTF válido."; exit 1; }
+
+      - name: Prepare export presets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for preset in Launcher/export_presets.cfg Launcher/Jogo/export_presets.cfg; do
+            test -f "$preset" || { echo "ERRO: preset ausente: $preset"; exit 1; }
+            sed -i 's|^export_path=.*$|export_path=""|' "$preset"
+          done
+          mkdir -p "$GITHUB_WORKSPACE/dist/Jogo"
 
       - name: Import game project
         shell: bash
         run: |
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher/Jogo --quit
+          set -euo pipefail
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "${{ steps.paths.outputs.game }}" --quit
 
-      - name: Export game Windows x64
+      - name: Export game EXE
         shell: bash
         run: |
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher/Jogo --export-release "Windows Desktop" Launcher/Jogo/MeuJogo.exe
-
-      - name: Verify game executable
-        run: test -s Launcher/Jogo/MeuJogo.exe
+          set -euo pipefail
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.game }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/Jogo/MeuJogo.exe"
+          test -s "$GITHUB_WORKSPACE/dist/Jogo/MeuJogo.exe"
 
       - name: Import launcher project
         shell: bash
         run: |
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher --quit
+          set -euo pipefail
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "${{ steps.paths.outputs.launcher }}" --quit
 
-      - name: Export launcher Windows x64
-        shell: bash
-        run: |
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher --export-release "Windows Desktop" Launcher/MeuJogoLauncher.exe
-
-      - name: Verify launcher executable
-        run: test -s Launcher/MeuJogoLauncher.exe
-
-      - name: Assemble complete Windows package
+      - name: Export launcher EXE
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist/MeuJogo/Jogo
-          cp Launcher/MeuJogoLauncher.exe dist/MeuJogo/
-          rsync -a --exclude='.godot/' Launcher/Jogo/ dist/MeuJogo/Jogo/
-          cd dist
-          zip -qr MeuJogo_Windows_x64.zip MeuJogo
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.launcher }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/MeuJogoLauncher.exe"
+          test -s "$GITHUB_WORKSPACE/dist/MeuJogoLauncher.exe"
 
-      - name: Upload both executables and game files
+      - name: Assemble Windows package
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -a --exclude='.godot/' Launcher/Jogo/ dist/Jogo/
+          cp dist/Jogo/MeuJogo.exe dist/Jogo/MeuJogo.exe.copy
+          rm dist/Jogo/MeuJogo.exe.copy
+          cd dist
+          zip -qr MeuJogo_Windows_x64.zip MeuJogoLauncher.exe Jogo
+
+      - name: Upload Windows executables
         uses: actions/upload-artifact@v4
         with:
           name: MeuJogo-Windows-x64
