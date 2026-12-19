@@ -113,8 +113,13 @@ jobs:
           for preset in Launcher/export_presets.cfg Launcher/Jogo/export_presets.cfg; do
             test -f "$preset" || { echo "ERRO: preset ausente: $preset"; exit 1; }
             sed -i 's|^export_path=.*$|export_path=""|' "$preset"
+            if grep -q '^binary_format/embed_pck=' "$preset"; then
+              sed -i 's|^binary_format/embed_pck=.*$|binary_format/embed_pck=true|' "$preset"
+            else
+              printf '\nbinary_format/embed_pck=true\n' >> "$preset"
+            fi
           done
-          mkdir -p "$GITHUB_WORKSPACE/dist/Jogo"
+          mkdir -p "$GITHUB_WORKSPACE/dist/package/Jogo"
 
       - name: Import game project
         shell: bash
@@ -126,8 +131,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.game }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/Jogo/MeuJogo.exe"
-          test -s "$GITHUB_WORKSPACE/dist/Jogo/MeuJogo.exe"
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.game }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/Jogo/MeuJogo.exe"
+          test -s "$GITHUB_WORKSPACE/dist/package/Jogo/MeuJogo.exe"
 
       - name: Import launcher project
         shell: bash
@@ -139,23 +144,26 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.launcher }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/MeuJogoLauncher.exe"
-          test -s "$GITHUB_WORKSPACE/dist/MeuJogoLauncher.exe"
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "${{ steps.paths.outputs.launcher }}" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
+          test -s "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
 
-      - name: Assemble Windows package
+      - name: Assemble and verify complete Windows package
         shell: bash
         run: |
           set -euo pipefail
-          rsync -a --exclude='.godot/' Launcher/Jogo/ dist/Jogo/
-          cp dist/Jogo/MeuJogo.exe dist/Jogo/MeuJogo.exe.copy
-          rm dist/Jogo/MeuJogo.exe.copy
-          cd dist
-          zip -qr MeuJogo_Windows_x64.zip MeuJogoLauncher.exe Jogo
+          rsync -a --exclude='.godot/' Launcher/Jogo/ dist/package/Jogo/
+          test -s dist/package/MeuJogoLauncher.exe
+          test -s dist/package/Jogo/MeuJogo.exe
+          echo "Executáveis e arquivos PCK:"
+          find dist/package -maxdepth 2 -type f \( -iname '*.exe' -o -iname '*.pck' \) -printf '%P (%s bytes)\\n'
+          echo "Pacote pronto: launcher e pasta Jogo ficam juntos."
 
-      - name: Upload Windows executables
+      - name: Upload Windows package
         uses: actions/upload-artifact@v4
         with:
           name: MeuJogo-Windows-x64
-          path: dist/MeuJogo_Windows_x64.zip
+          path: dist/package/
+          if-no-files-found: error
+          retention-days: 90
           if-no-files-found: error
           retention-days: 90
