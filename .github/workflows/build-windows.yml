@@ -36,6 +36,20 @@ jobs:
           unzip -q "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
           cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
 
+      - name: Extract uploaded project ZIP if present
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          archives=(MeuJogo_Launcher_*.zip)
+          if [ "${#archives[@]}" -gt 0 ]; then
+            newest="$(ls -t "${archives[@]}" | head -n 1)"
+            echo "Extraindo projeto: $newest"
+            unzip -oq "$newest" -d "$GITHUB_WORKSPACE"
+          else
+            echo "Nenhum ZIP de projeto na raiz; usando os arquivos já extraídos."
+          fi
+
       - name: Check required project files
         shell: bash
         run: |
