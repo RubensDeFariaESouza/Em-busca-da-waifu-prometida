@@ -37,10 +37,10 @@ jobs:
           set -euo pipefail
           VERSION="4.8-stable"
           mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v$VERSION_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v$VERSION"_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
           unzip -oq "$HOME/godot/godot.zip" -d "$HOME/godot"
-          chmod +x "$HOME/godot/Godot_v$VERSION_linux.x86_64"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v$VERSION_export_templates.tpz" -o "$HOME/godot/templates.tpz"
+          chmod +x "$HOME/godot/Godot_v$VERSION"_linux.x86_64"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v$VERSION"_export_templates.tpz" -o "$HOME/godot/templates.tpz"
           mkdir -p "$HOME/godot/templates"
           unzip -oq "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
           cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
