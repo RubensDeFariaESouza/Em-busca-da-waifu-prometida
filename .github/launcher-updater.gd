@@ -5,10 +5,14 @@ const GAME_EXE_RELATIVE_PATH := "Jogo/MeuJogo.exe"
 const GAME_VERSION_RELATIVE_PATH := "Jogo/versao.txt"
 const FONT_PATH := "res://assets/VCR_OSD_MONO_1.001.ttf"
 const MANIFEST_URL := "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/manifest.json"
+const MANIFEST_FALLBACK_URL := "https://api.github.com/repos/RubensDeFariaESouza/Em-busca-da-waifu-prometida/contents/atualizacao/manifest.json?ref=main"
 const UPDATE_BASE_URL := "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/"
 const STAGING_DIR_NAME := ".destiny_bond_update"
 
 var _manifest: Dictionary = {}
+var _manifest_fallback_attempted := false
+var _manifest_primary_network_error := false
+var _manifest_primary_error_message := ""
 var _pending_downloads: Array = []
 var _download_index := 0
 var _updating := false
@@ -132,28 +136,81 @@ func _open_discord() -> void:
 
 func _check_for_updates() -> void:
     _updating = true
+    _manifest_fallback_attempted = false
+    _manifest_primary_network_error = false
+    _manifest_primary_error_message = ""
     _set_status("Verificando atualizações...")
+    _request_manifest(MANIFEST_URL, false)
+
+func _request_manifest(url: String, is_fallback: bool) -> void:
     var request := HTTPRequest.new()
     request.timeout = 30.0
     request.body_size_limit = 0
     add_child(request)
-    request.request_completed.connect(_on_manifest_received.bind(request), CONNECT_ONE_SHOT)
-    var request_error := request.request(MANIFEST_URL)
+    request.request_completed.connect(_on_manifest_received.bind(request, is_fallback), CONNECT_ONE_SHOT)
+    var headers := PackedStringArray([
+        "Accept: application/vnd.github+json",
+        "User-Agent: DestinyBondLauncher"
+    ])
+    var request_error := request.request(url, headers)
     if request_error != OK:
         request.queue_free()
-        _finish_with_connection_error("Não foi possível consultar as atualizações.")
+        _handle_manifest_attempt_failure("não foi possível iniciar a consulta (" + str(request_error) + ")", is_fallback, true)
 
-func _on_manifest_received(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, request: HTTPRequest) -> void:
+func _on_manifest_received(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, request: HTTPRequest, is_fallback: bool) -> void:
     request.queue_free()
-    if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
-        _finish_with_connection_error("Não foi possível verificar atualizações. Verifique sua internet.")
+    if result != HTTPRequest.RESULT_SUCCESS:
+        _handle_manifest_attempt_failure("falha de conexão (" + str(result) + ")", is_fallback, true)
+        return
+    if response_code != 200:
+        _handle_manifest_attempt_failure("GitHub respondeu com HTTP " + str(response_code), is_fallback, false)
         return
 
-    var parsed = JSON.parse_string(body.get_string_from_utf8())
-    if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("version") or not parsed.has("files"):
-        _finish_with_connection_error("O manifesto de atualização está inválido.")
+    var parsed := _decode_manifest_response(body, is_fallback)
+    if parsed.is_empty():
+        _handle_manifest_attempt_failure("o GitHub retornou um manifesto inválido", is_fallback, false)
         return
 
+    _process_manifest(parsed)
+
+func _decode_manifest_response(body: PackedByteArray, is_fallback: bool) -> Dictionary:
+    var response = JSON.parse_string(body.get_string_from_utf8())
+    if typeof(response) != TYPE_DICTIONARY:
+        return {}
+
+    if not is_fallback:
+        if response.has("version") and response.has("files"):
+            return response
+        return {}
+
+    # A rota da API de conteúdo do GitHub envolve o arquivo em JSON e
+    # entrega o conteúdo original em Base64.
+    if not response.has("content") or str(response.get("encoding", "")) != "base64":
+        return {}
+    var encoded := str(response.get("content", "")).replace("\n", "").replace("\r", "")
+    var decoded := Marshalls.base64_to_raw(encoded)
+    var manifest = JSON.parse_string(decoded.get_string_from_utf8())
+    if typeof(manifest) != TYPE_DICTIONARY:
+        return {}
+    if not manifest.has("version") or not manifest.has("files"):
+        return {}
+    return manifest
+
+func _handle_manifest_attempt_failure(details: String, is_fallback: bool, is_network_error: bool) -> void:
+    if not is_fallback:
+        _manifest_primary_network_error = is_network_error
+        _manifest_primary_error_message = details
+        _manifest_fallback_attempted = true
+        _set_status("Primeira consulta indisponível. Tentando outra rota do GitHub...")
+        _request_manifest(MANIFEST_FALLBACK_URL, true)
+        return
+
+    if is_network_error and _manifest_primary_network_error:
+        _finish_with_connection_error("Não foi possível conectar ao GitHub. Verifique sua internet ou tente novamente mais tarde. (" + _manifest_primary_error_message + "; rota alternativa: " + details + ")")
+    else:
+        _finish_with_connection_error("O GitHub foi alcançado, mas não foi possível obter um manifesto válido. Tente novamente mais tarde. (" + _manifest_primary_error_message + "; rota alternativa: " + details + ")")
+
+func _process_manifest(parsed: Dictionary) -> void:
     _manifest = parsed
     var launcher_dir := OS.get_executable_path().get_base_dir()
     var local_version_path := launcher_dir.path_join(GAME_VERSION_RELATIVE_PATH)
