@@ -165,5 +165,3 @@ jobs:
           path: dist/package/
           if-no-files-found: error
           retention-days: 90
-          if-no-files-found: error
-          retention-days: 90
