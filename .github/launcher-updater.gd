@@ -135,6 +135,7 @@ func _check_for_updates() -> void:
     _set_status("Verificando atualizações...")
     var request := HTTPRequest.new()
     request.timeout = 30.0
+    request.body_size_limit = 0
     add_child(request)
     request.request_completed.connect(_on_manifest_received.bind(request), CONNECT_ONE_SHOT)
     var request_error := request.request(MANIFEST_URL)
@@ -226,6 +227,7 @@ func _download_next_file() -> void:
 
     var request := HTTPRequest.new()
     request.timeout = 90.0
+    request.body_size_limit = 0
     add_child(request)
     request.request_completed.connect(_on_update_file_received.bind(request, entry), CONNECT_ONE_SHOT)
     var request_error := request.request(url)
