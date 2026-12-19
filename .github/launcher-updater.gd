@@ -183,8 +183,11 @@ func _decode_manifest_response(body: PackedByteArray, is_fallback: bool) -> Dict
             return response
         return {}
 
-    # A rota da API de conteúdo do GitHub envolve o arquivo em JSON e
-    # entrega o conteúdo original em Base64.
+    # Algumas camadas/proxies entregam diretamente o JSON do manifesto;
+    # a API Contents oficial normalmente o envolve em content Base64.
+    if response.has("version") and response.has("files"):
+        return response
+
     if not response.has("content") or str(response.get("encoding", "")) != "base64":
         return {}
     var encoded := str(response.get("content", "")).replace("\n", "").replace("\r", "")
