@@ -22,19 +22,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download Godot 4.8 and export templates
+      - name: Download Godot and export templates
         shell: bash
         run: |
           set -euo pipefail
           VERSION="4.8-stable"
-          mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
-          unzip -q "$HOME/godot/godot.zip" -d "$HOME/godot"
-          chmod +x "$HOME/godot/Godot_v${VERSION}_linux.x86_64"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_export_templates.tpz" -o "$HOME/godot/templates.tpz"
-          mkdir -p "$HOME/godot/templates"
-          unzip -q "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
-          cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
+          GODOT_DIR="$HOME/godot"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$GODOT_DIR" "$TEMPLATE_DIR"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_linux.x86_64.zip" -o "$GODOT_DIR/godot.zip"
+          unzip -q "$GODOT_DIR/godot.zip" -d "$GODOT_DIR"
+          chmod +x "$GODOT_DIR/Godot_v${VERSION}_linux.x86_64"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_export_templates.tpz" -o "$GODOT_DIR/templates.tpz"
+          mkdir -p "$GODOT_DIR/templates"
+          unzip -q "$GODOT_DIR/templates.tpz" -d "$GODOT_DIR/templates"
+          cp -a "$GODOT_DIR/templates/templates/." "$TEMPLATE_DIR/"
 
       - name: Extract uploaded project ZIP if present
         shell: bash
@@ -42,7 +44,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           archives=(MeuJogo_Launcher_*.zip)
-          if [ "${#archives[@]}" -gt 0 ]; then
+          if (( ${#archives[@]} > 0 )); then
             newest="$(ls -t "${archives[@]}" | head -n 1)"
             echo "Extraindo projeto: $newest"
             unzip -oq "$newest" -d "$GITHUB_WORKSPACE"
@@ -60,19 +62,27 @@ jobs:
           test -f Launcher/Jogo/export_presets.cfg
 
       - name: Import game project
-        run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher/Jogo --quit
+        shell: bash
+        run: |
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher/Jogo --quit
 
       - name: Export game Windows x64
-        run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher/Jogo --export-release "Windows Desktop" Launcher/Jogo/MeuJogo.exe
+        shell: bash
+        run: |
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher/Jogo --export-release "Windows Desktop" Launcher/Jogo/MeuJogo.exe
 
       - name: Verify game executable
         run: test -s Launcher/Jogo/MeuJogo.exe
 
       - name: Import launcher project
-        run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher --quit
+        shell: bash
+        run: |
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path Launcher --quit
 
       - name: Export launcher Windows x64
-        run: "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher --export-release "Windows Desktop" Launcher/MeuJogoLauncher.exe
+        shell: bash
+        run: |
+          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path Launcher --export-release "Windows Desktop" Launcher/MeuJogoLauncher.exe
 
       - name: Verify launcher executable
         run: test -s Launcher/MeuJogoLauncher.exe
