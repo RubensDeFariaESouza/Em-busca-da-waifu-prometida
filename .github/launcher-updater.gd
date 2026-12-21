@@ -4,6 +4,8 @@ const DISCORD_URL := "https://discord.gg/7Yf58AMXe"
 const GAME_EXE_RELATIVE_PATH := "Jogo/MeuJogo.exe"
 const GAME_VERSION_RELATIVE_PATH := "Jogo/versao.txt"
 const FONT_PATH := "res://assets/VCR_OSD_MONO_1.001.ttf"
+const LAUNCHER_MANIFEST_URL := "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/launcher-manifest.json"
+const LAUNCHER_DOWNLOAD_URL := "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/launcher/MeuJogoLauncher.exe"
 const MANIFEST_URL := "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/manifest.json"
 const MANIFEST_FALLBACK_URL := "https://api.github.com/repos/RubensDeFariaESouza/Em-busca-da-waifu-prometida/contents/atualizacao/manifest.json?ref=main"
 const UPDATE_BASE_URL := "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/"
@@ -22,7 +24,7 @@ var _status_label: Label
 func _ready() -> void:
     _apply_font()
     _build_interface()
-    _check_for_updates()
+    _check_launcher_updates()
 
 func _apply_font() -> void:
     var custom_font: Font = load(FONT_PATH)
@@ -133,6 +135,135 @@ func _close_window() -> void:
 
 func _open_discord() -> void:
     OS.shell_open(DISCORD_URL)
+
+func _check_launcher_updates() -> void:
+    _set_status("Verificando atualizações do launcher...")
+    var request := HTTPRequest.new()
+    request.timeout = 30.0
+    request.body_size_limit = 1024 * 1024
+    add_child(request)
+    request.request_completed.connect(_on_launcher_manifest_received.bind(request), CONNECT_ONE_SHOT)
+    var err := request.request(LAUNCHER_MANIFEST_URL)
+    if err != OK:
+        request.queue_free()
+        _set_status("Não foi possível consultar o launcher; verificando o jogo...")
+        _check_for_updates()
+
+func _on_launcher_manifest_received(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, request: HTTPRequest) -> void:
+    request.queue_free()
+    if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+        _set_status("Atualização do launcher indisponível; verificando o jogo...")
+        _check_for_updates()
+        return
+    var parsed = JSON.parse_string(body.get_string_from_utf8())
+    if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("files") or typeof(parsed.files) != TYPE_ARRAY:
+        _set_status("Manifesto do launcher inválido; verificando o jogo...")
+        _check_for_updates()
+        return
+    var launcher_entry: Dictionary = {}
+    for entry in parsed.files:
+        if typeof(entry) == TYPE_DICTIONARY and str(entry.get("path", "")) == "MeuJogoLauncher.exe":
+            launcher_entry = entry
+            break
+    if launcher_entry.is_empty():
+        _set_status("Manifesto sem executável do launcher; verificando o jogo...")
+        _check_for_updates()
+        return
+    var executable_path := OS.get_executable_path()
+    var expected_hash := str(launcher_entry.get("sha256", "")).to_lower()
+    if expected_hash.length() != 64:
+        _set_status("Hash do launcher inválido; verificando o jogo...")
+        _check_for_updates()
+        return
+    if FileAccess.file_exists(executable_path) and FileAccess.get_sha256(executable_path).to_lower() == expected_hash:
+        _check_for_updates()
+        return
+    _download_launcher_update(launcher_entry)
+
+func _download_launcher_update(entry: Dictionary) -> void:
+    _set_status("Baixando atualização do launcher...")
+    var request := HTTPRequest.new()
+    request.timeout = 180.0
+    request.body_size_limit = 0
+    add_child(request)
+    request.request_completed.connect(_on_launcher_binary_received.bind(request, entry), CONNECT_ONE_SHOT)
+    var err := request.request(LAUNCHER_DOWNLOAD_URL)
+    if err != OK:
+        request.queue_free()
+        _set_status("Falha ao iniciar download do launcher; verificando o jogo...")
+        _check_for_updates()
+
+func _on_launcher_binary_received(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, request: HTTPRequest, entry: Dictionary) -> void:
+    request.queue_free()
+    if result != HTTPRequest.RESULT_SUCCESS or response_code != 200 or body.is_empty():
+        _set_status("Falha ao baixar launcher; verificando o jogo...")
+        _check_for_updates()
+        return
+    var hashing := HashingContext.new()
+    hashing.start(HashingContext.HASH_SHA256)
+    hashing.update(body)
+    var actual_hash := hashing.finish().hex_encode().to_lower()
+    var expected_hash := str(entry.get("sha256", "")).to_lower()
+    var expected_size := int(entry.get("size", -1))
+    if actual_hash != expected_hash or (expected_size >= 0 and body.size() != expected_size):
+        _show_message("Atualização do launcher inválida", "A verificação SHA-256 ou o tamanho do novo launcher não corresponde ao manifesto. A versão atual será mantida.")
+        _check_for_updates()
+        return
+    var launcher_path := OS.get_executable_path()
+    var launcher_dir := launcher_path.get_base_dir()
+    var staged_path := launcher_dir.path_join(".destiny_bond_launcher_update.exe")
+    var staged_file := FileAccess.open(staged_path, FileAccess.WRITE)
+    if staged_file == null:
+        _show_message("Atualização do launcher", "Não foi possível salvar o novo executável. A versão atual será mantida.")
+        _check_for_updates()
+        return
+    staged_file.store_buffer(body)
+    staged_file.close()
+    if not _schedule_launcher_replacement(launcher_path, staged_path):
+        DirAccess.remove_absolute(staged_path)
+        _show_message("Atualização do launcher", "Não foi possível preparar a substituição automática. A versão atual será mantida.")
+        _check_for_updates()
+
+func _schedule_launcher_replacement(launcher_path: String, staged_path: String) -> bool:
+    var backup_path := launcher_path + ".bak"
+    var script_path := launcher_path.get_base_dir().path_join(".destiny_bond_launcher_update.cmd")
+    var pid := OS.get_process_id()
+    var script := "@echo off\r\nsetlocal\r\n"
+    script += "set \"TARGET=" + launcher_path.replace("%", "%%") + "\"\r\n"
+    script += "set \"STAGED=" + staged_path.replace("%", "%%") + "\"\r\n"
+    script += "set \"BACKUP=" + backup_path.replace("%", "%%") + "\"\r\n"
+    script += "set \"PID=" + str(pid) + "\"\r\n"
+    script += ":wait_for_launcher\r\n"
+    script += "tasklist /FI \"PID eq %PID%\" 2>NUL | find \"%PID%\" >NUL\r\n"
+    script += "if not errorlevel 1 (timeout /t 1 /nobreak >NUL & goto wait_for_launcher)\r\n"
+    script += "if exist \"%TARGET%\" copy /Y \"%TARGET%\" \"%BACKUP%\" >NUL\r\n"
+    script += "set /a RETRIES=0\r\n"
+    script += ":copy_new_launcher\r\n"
+    script += "copy /Y \"%STAGED%\" \"%TARGET%\" >NUL\r\n"
+    script += "if not errorlevel 1 goto launch_new_launcher\r\n"
+    script += "set /a RETRIES+=1\r\n"
+    script += "if %RETRIES% LSS 10 (timeout /t 1 /nobreak >NUL & goto copy_new_launcher)\r\n"
+    script += "if exist \"%BACKUP%\" copy /Y \"%BACKUP%\" \"%TARGET%\" >NUL\r\n"
+    script += "start \"\" \"%TARGET%\"\r\n"
+    script += "exit /b 1\r\n"
+    script += ":launch_new_launcher\r\n"
+    script += "start \"\" \"%TARGET%\"\r\n"
+    script += "timeout /t 2 /nobreak >NUL\r\n"
+    script += "del /Q \"%BACKUP%\" 2>NUL\r\n"
+    script += "del /Q \"%STAGED%\" 2>NUL\r\n"
+    script += "(goto) 2>NUL & del \"%~f0\"\r\n"
+    var file := FileAccess.open(script_path, FileAccess.WRITE)
+    if file == null:
+        return false
+    file.store_string(script)
+    file.close()
+    var process_id := OS.create_process("cmd.exe", ["/C", script_path])
+    if process_id == -1:
+        DirAccess.remove_absolute(script_path)
+        return false
+    _set_status("Launcher atualizado. Reiniciando para concluir...")
+    get_tree().quit()
+    return true
 
 func _check_for_updates() -> void:
     _updating = true
