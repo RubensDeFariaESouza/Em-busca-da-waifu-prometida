@@ -155,6 +155,8 @@ jobs:
           test -n "$VERSION"
           mkdir -p "atualizacao" "baixar aqui" "backup"
           cp dist/package/MeuJogoLauncher.exe "baixar aqui/MeuJogoLauncher.exe"
+          mkdir -p "atualizacao/launcher"
+          cp dist/package/MeuJogoLauncher.exe "atualizacao/launcher/MeuJogoLauncher.exe"
           cp dist/package/Jogo/MeuJogo.exe "atualizacao/MeuJogo.exe"
           cp dist/package/Jogo/MeuJogo.pck "atualizacao/MeuJogo.pck"
           printf '%s\n' "$VERSION" > "atualizacao/versao.txt"
@@ -163,7 +165,7 @@ jobs:
           root = pathlib.Path("atualizacao")
           version = pathlib.Path("versao.txt").read_text(encoding="utf-8").strip()
           files = []
-          for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name != "manifest.json"):
+          for path in sorted(p for p in root.iterdir() if p.is_file() and p.name != "manifest.json"):
               data = path.read_bytes()
               files.append({
                   "path": path.relative_to(root).as_posix(),
@@ -173,7 +175,22 @@ jobs:
           files.sort(key=lambda item: item["path"] == "versao.txt")
           manifest = {"product": "Destiny Bond", "version": version, "files": files}
           (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print("Manifesto gerado para Destiny Bond " + version + ": " + str(len(files)) + " arquivos")
+          launcher_path = root / "launcher" / "MeuJogoLauncher.exe"
+          launcher_data = launcher_path.read_bytes()
+          launcher_manifest = {
+              "product": "Destiny Bond Launcher",
+              "version": version,
+              "files": [{
+                  "path": "MeuJogoLauncher.exe",
+                  "size": len(launcher_data),
+                  "sha256": hashlib.sha256(launcher_data).hexdigest()
+              }]
+          }
+          (root / "launcher-manifest.json").write_text(
+              json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print("Manifesto do jogo: " + str(len(files)) + " arquivos; manifesto do launcher: 1 arquivo")
           PY
           printf '%s\n' "$VERSION" > dist/package/Jogo/versao.txt
           (
