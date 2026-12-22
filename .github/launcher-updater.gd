@@ -83,8 +83,8 @@ func _build_interface() -> void:
 
     var login_icon := TextureRect.new()
     login_icon.texture = load("res://assets/login.png")
-    login_icon.position = Vector2(1370, 584)
-    login_icon.size = Vector2(132, 132)
+    login_icon.position = Vector2(1270, 570)
+    login_icon.size = Vector2(150, 150)
     login_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     login_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     login_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -92,7 +92,7 @@ func _build_interface() -> void:
 
     var login_label := Label.new()
     login_label.text = "Login"
-    login_label.position = Vector2(1352, 724)
+    login_label.position = Vector2(1255, 728)
     login_label.size = Vector2(180, 66)
     login_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     login_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -143,7 +143,7 @@ func _check_launcher_updates() -> void:
     request.body_size_limit = 1024 * 1024
     add_child(request)
     request.request_completed.connect(_on_launcher_manifest_received.bind(request), CONNECT_ONE_SHOT)
-    var err := request.request(LAUNCHER_MANIFEST_URL)
+    var err := request.request(LAUNCHER_MANIFEST_URL + "?nocache=" + str(Time.get_unix_time_from_system()), PackedStringArray(["Cache-Control: no-cache", "Pragma: no-cache"]))
     if err != OK:
         request.queue_free()
         _set_status("Não foi possível consultar o launcher; verificando o jogo...")
@@ -187,7 +187,7 @@ func _download_launcher_update(entry: Dictionary) -> void:
     request.body_size_limit = 0
     add_child(request)
     request.request_completed.connect(_on_launcher_binary_received.bind(request, entry), CONNECT_ONE_SHOT)
-    var err := request.request(LAUNCHER_DOWNLOAD_URL)
+    var err := request.request(LAUNCHER_DOWNLOAD_URL + "?sha256=" + str(entry.get("sha256", "")).uri_encode(), PackedStringArray(["Cache-Control: no-cache", "Pragma: no-cache"]))
     if err != OK:
         request.queue_free()
         _set_status("Falha ao iniciar download do launcher; verificando o jogo...")
