@@ -74,17 +74,17 @@ jobs:
             echo "ZIP de entrada removido após extração e validação."
           fi
 
-      - name: Validate launcher updater from selected project
+      - name: Install canonical launcher updater
         shell: bash
         run: |
           set -euo pipefail
-          # Use the updater that came with the selected project ZIP.
-          # Never overwrite it with the potentially older copy in the repository checkout.
-          test -s Launcher/scripts/launcher.gd || {
-            echo "ERRO: Launcher/scripts/launcher.gd não existe no projeto selecionado."
-            exit 1
-          }
-          echo "Updater do launcher selecionado:"
+          # .github/launcher-updater.gd is the maintained source of truth.
+          # Install it into the extracted project before compiling the launcher.
+          test -s .github/launcher-updater.gd
+          mkdir -p Launcher/scripts
+          cp .github/launcher-updater.gd Launcher/scripts/launcher.gd
+          cmp -s .github/launcher-updater.gd Launcher/scripts/launcher.gd
+          echo "Updater instalado e conferido:"
           sha256sum Launcher/scripts/launcher.gd
 
       - name: Validate and repair PNG assets
