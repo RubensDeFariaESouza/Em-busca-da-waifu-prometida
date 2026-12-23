@@ -12,8 +12,8 @@ permissions:
 
 concurrency:
   group: destiny-bond-windows-build
-  # Não cancelar uma exportação em andamento quando outro ZIP chegar.
-  cancel-in-progress: false
+  # Um upload mais novo substitui qualquer execução antiga ainda em andamento.
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -126,37 +126,6 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "GAME_EXE=$GAME_EXE" >> "$GITHUB_ENV"
           echo "Versão validada: Proto $VERSION"
-      - name: Remove obsolete source ZIPs immediately
-        if: ${{ env.SKIP_BUILD != 'true' }}
-        run: |
-          set -euo pipefail
-          test -n "${SOURCE_ZIP_NAME:-}"
-          find Atualizador -maxdepth 1 -type f -iname '*.zip' ! -name "$SOURCE_ZIP_NAME" -delete
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A Atualizador
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: remover ZIPs antigos do Atualizador e publicar Proto $VERSION"
-            published=false
-            for attempt in 1 2 3 4 5; do
-              echo "Limpeza de ZIPs: tentativa $attempt/5"
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "::error::Não foi possível rebasear a limpeza dos ZIPs. Nenhuma alteração remota foi sobrescrita."
-                git rebase --abort || true
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                published=true
-                break
-              fi
-              sleep 3
-            done
-            if [ "$published" != true ]; then
-              echo "::error::Falha ao publicar a remoção dos ZIPs antigos após 5 tentativas."
-              exit 1
-            fi
-          fi
       - name: Clean generated publication folders
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
