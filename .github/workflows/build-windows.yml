@@ -18,7 +18,6 @@ concurrency:
 jobs:
   build:
     name: Export launcher and game, publish update files
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(join(github.event.head_commit.added, ','), '.zip') || contains(join(github.event.head_commit.modified, ','), '.zip') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -69,7 +68,13 @@ jobs:
               except (zipfile.BadZipFile, UnicodeDecodeError):
                   continue
           if not candidates:
-              raise SystemExit('ERRO: nenhum ZIP-fonte válido com versao.txt foi encontrado em Atualizador/.')
+              has_zip = any(p.is_file() and p.suffix.lower() == '.zip' for p in folder.iterdir())
+              if not has_zip:
+                  with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+                      env.write('SKIP_BUILD=true\\n')
+                  print('Nenhum ZIP em Atualizador/: evento de remoção; nenhuma exportação necessária.')
+                  raise SystemExit(0)
+              raise SystemExit('ERRO: existem ZIPs em Atualizador/, mas nenhum é válido ou contém versao.txt.')
           _, archive, version = max(candidates, key=lambda item: item[0])
           print(f'ZIP-fonte selecionado: Atualizador/{archive.name} | Proto {version}')
           source = pathlib.Path('/tmp/destiny-bond-source')
@@ -92,6 +97,7 @@ jobs:
           test -f Launcher/scripts/launcher.gd
           test -f versao.txt
       - name: Validate source version and launcher target
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           VERSION="$(tr -d '\r\n ' < versao.txt)"
@@ -106,11 +112,13 @@ jobs:
           echo "GAME_EXE=$GAME_EXE" >> "$GITHUB_ENV"
           echo "Versão validada: Proto $VERSION"
       - name: Clean generated publication folders
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           rm -rf -- atualizacao 'baixar aqui' dist
           mkdir -p atualizacao/launcher 'baixar aqui' backup dist/package/Jogo
       - name: Download Godot 4.8 and Windows export templates
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           GODOT_VERSION='4.8-stable'
@@ -123,6 +131,7 @@ jobs:
           unzip -oq "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
           cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
       - name: Validate PNG assets and custom font
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           while IFS= read -r -d '' file; do
@@ -138,6 +147,7 @@ jobs:
           test -n "$FONT"
           fc-scan "$FONT" >/dev/null
       - name: Prepare Windows export presets
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           for preset in Launcher/export_presets.cfg Launcher/Jogo/export_presets.cfg; do
@@ -149,6 +159,7 @@ jobs:
           grep -q '^binary_format/embed_pck=' Launcher/export_presets.cfg || printf '\nbinary_format/embed_pck=true\n' >> Launcher/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/Jogo/export_presets.cfg || printf '\nbinary_format/embed_pck=false\n' >> Launcher/Jogo/export_presets.cfg
       - name: Import and export the game
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
@@ -159,6 +170,7 @@ jobs:
           # Arquivos de módulo ficam soltos ao lado do executável.
           cp -a Launcher/Jogo/modules dist/package/Jogo/modules
       - name: Import and export the launcher
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
@@ -166,6 +178,7 @@ jobs:
           "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
           test -s dist/package/MeuJogoLauncher.exe
       - name: Remove previous update payload before publishing new files
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           # Limpa também os arquivos rastreados no checkout; o git add -A
@@ -173,6 +186,7 @@ jobs:
           rm -rf -- atualizacao
           mkdir -p atualizacao/launcher
       - name: Assemble game and launcher update payloads
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           cp "dist/package/Jogo/$GAME_EXE" "atualizacao/$GAME_EXE"
@@ -213,6 +227,7 @@ jobs:
             zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_Proto_${VERSION}_Windows_x64.zip" MeuJogoLauncher.exe versao.txt Jogo
           )
       - name: Validate update manifests and checksums
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -237,11 +252,13 @@ jobs:
           print('Manifestos, SHA-256 e módulos externos conferidos.')
           PY
       - name: Keep only the processed ZIP in Atualizador
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           test -n "${SOURCE_ZIP_NAME:-}"
           find Atualizador -maxdepth 1 -type f -iname '*.zip' ! -name "$SOURCE_ZIP_NAME" -delete
       - name: Publish update folders and clean source ZIPs
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -277,6 +294,7 @@ jobs:
             fi
           fi
       - name: Upload Windows package artifact
+        if: ${{ env.SKIP_BUILD != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: Destiny-Bond-Proto-${{ env.VERSION }}-Windows-x64
