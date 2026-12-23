@@ -1,24 +1,18 @@
 {
   "product": "Destiny Bond",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "files": [
     {
-      "path": "Destiny_Bond_Proto_1.1.0.exe",
-      "target": "Jogo/Destiny_Bond_Proto_1.1.0.exe",
+      "path": "Destiny_Bond_Proto_1.1.1.exe",
+      "target": "Jogo/Destiny_Bond_Proto_1.1.1.exe",
       "size": 104403968,
-      "sha256": "d454c92fc2391a12771d6428511e924895ef5222528e5f4a85c62c526a7df4bd"
+      "sha256": "2e4606066f9079dff493596f48b7d9842d837379ca3a593dbf81a20debe92689"
     },
     {
-      "path": "Destiny_Bond_Proto_1.1.0.pck",
-      "target": "Jogo/Destiny_Bond_Proto_1.1.0.pck",
-      "size": 4960,
-      "sha256": "9b22b91778585ed3f08b5ff2823203a88f9a9f01d29ed68567789e1936abf82d"
-    },
-    {
-      "path": "launcher/MeuJogoLauncher.exe",
-      "target": "Jogo/launcher/MeuJogoLauncher.exe",
-      "size": 104856424,
-      "sha256": "7b4eb175573736b3e9db074dd48f0506da59a95342c31d27e1408cfdf5bd7268"
+      "path": "Destiny_Bond_Proto_1.1.1.pck",
+      "target": "Jogo/Destiny_Bond_Proto_1.1.1.pck",
+      "size": 5200,
+      "sha256": "65a6b8ebeb64f252b9a342b0e7eab11d02dc1eed0cd1c34bd00d7c9fadffcfc9"
     },
     {
       "path": "modules/SCENES_FORMAT.txt",
@@ -36,19 +30,19 @@
       "path": "modules/assets/VCR_OSD_MONO_1.001.ttf.import",
       "target": "Jogo/modules/assets/VCR_OSD_MONO_1.001.ttf.import",
       "size": 794,
-      "sha256": "7b4eec473b18990acca072c4300998dbc7e78e46bd0e1c36ea57aea0b9a67eac"
+      "sha256": "cf8e1bf0b3beef7c34276a80784e9ca12a623dbb735d412c6311f9acc98d06f4"
     },
     {
       "path": "modules/assets/bloco_colisao.png",
       "target": "Jogo/modules/assets/bloco_colisao.png",
       "size": 5144,
-      "sha256": "998977db3a3d50f90067d9cca5ddfd42ba96f9c64209c40604642ff7b4e84cb4"
+      "sha256": "934e1670a28fea10ea498e2ba15dc2be9414b4b5038d0ca415239b2e1f63432c"
     },
     {
       "path": "modules/assets/bloco_colisao.png.import",
       "target": "Jogo/modules/assets/bloco_colisao.png.import",
       "size": 1063,
-      "sha256": "69fc04e9db6b9a6b0cee18bd0f067521d343df6afd2e6b54a163a14088c32863"
+      "sha256": "0eca9fce2ede03abbba8a12e44f8a4e98abbfb9fd720cb5e00d055d05a915595"
     },
     {
       "path": "modules/assets/botao_iniciar.png",
@@ -59,20 +53,20 @@
     {
       "path": "modules/assets/botao_iniciar.png.import",
       "target": "Jogo/modules/assets/botao_iniciar.png.import",
-      "size": 1063,
-      "sha256": "7228e5e9c94de4ba9076f0c308533bc3393b5a8dc3b17c45efb46e3b8150cc1e"
+      "size": 1062,
+      "sha256": "f8100b56a19420d5b8e28a5c292f75fe89a4ef159bdfa3d41c049832447eba10"
     },
     {
       "path": "modules/assets/mapa.png",
       "target": "Jogo/modules/assets/mapa.png",
       "size": 4295,
-      "sha256": "792e12f7da5ff029c3b656ce05dc4eec612af3c3aef2735903897d69576fff00"
+      "sha256": "cbf73c7870cfee05d0ddd1354c2fd0b045268d129256532a49c9d8a811e15ea9"
     },
     {
       "path": "modules/assets/mapa.png.import",
       "target": "Jogo/modules/assets/mapa.png.import",
-      "size": 1036,
-      "sha256": "982afd4a68348372a143de48b154090a9eabbae848194939c31992814dfb5d61"
+      "size": 1035,
+      "sha256": "448c2aabc4d980d70d3b17022c36de60030724cc04b37c0a6fff248c6daf4b5e"
     },
     {
       "path": "modules/assets/personagem.png",
@@ -84,19 +78,19 @@
       "path": "modules/assets/personagem.png.import",
       "target": "Jogo/modules/assets/personagem.png.import",
       "size": 1053,
-      "sha256": "0a70a7b0b59fb028fd97621cacd43b9bec19f971351def8e61c1e43165186b38"
+      "sha256": "9213db7e9b4e9e11a562f819bb2d5f95c95251ee219579eb1698257749a77d00"
     },
     {
       "path": "modules/assets/tela_launcher.png",
       "target": "Jogo/modules/assets/tela_launcher.png",
       "size": 3096,
-      "sha256": "e92ebf458a22cc6c6cb642c687bbddd77fed8d4f469acb4272bc1ab1846d4c18"
+      "sha256": "aea1a7eb7bfb574834c127c1d9459d1bcdefa185927644f0d6e047415cda1b18"
     },
     {
       "path": "modules/assets/tela_launcher.png.import",
       "target": "Jogo/modules/assets/tela_launcher.png.import",
       "size": 1063,
-      "sha256": "4c657c5f11aa4493af404f26c305c0b133ce1744935ca19179d5f11d5fcc617a"
+      "sha256": "ab44caeaaf5c974d33412676e360cc9c8b2671073e64c858804b686d7b72d084"
     },
     {
       "path": "modules/scenes/Game.scene.json",
@@ -107,14 +101,14 @@
     {
       "path": "modules/scripts/game.gd",
       "target": "Jogo/modules/scripts/game.gd",
-      "size": 3008,
-      "sha256": "a469a01dadafe1c25391b0b2b672a1815084988b30a091a89f8151e3b27a4235"
+      "size": 3529,
+      "sha256": "0e4e9f0f1fb02379d1ce84c08be93a52951b053cbac28ffd76f4bb0e807bb384"
     },
     {
       "path": "modules/scripts/game.gd.uid",
       "target": "Jogo/modules/scripts/game.gd.uid",
       "size": 20,
-      "sha256": "0aa4866c331b97cd68c6e9c318a2ef600cdc9485f2d8e7fd2b2187d9a4b98709"
+      "sha256": "fd7c470b710b684f364aeb29e81e301495bd5a2903624af4a617b46ab524380a"
     },
     {
       "path": "modules/scripts/player.gd",
@@ -126,13 +120,13 @@
       "path": "modules/scripts/player.gd.uid",
       "target": "Jogo/modules/scripts/player.gd.uid",
       "size": 20,
-      "sha256": "bdb36e46642f289645505d79c07d61c544964337ae9ee81a27d5356ddaec2975"
+      "sha256": "723a12bfa036c94a251e37a41dfe2fe27721d19084a6ed174056a03f15634704"
     },
     {
       "path": "versao.txt",
       "target": "Jogo/versao.txt",
       "size": 6,
-      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+      "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989"
     }
   ]
 }

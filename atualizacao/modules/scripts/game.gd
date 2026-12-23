@@ -53,6 +53,14 @@ func _ready() -> void:
     var player_script := _load_external_script("scripts/player.gd")
     if player_script == null:
         push_error("Destiny Bond: não foi possível carregar modules/scripts/player.gd")
+        var error_label := Label.new()
+        error_label.text = "Falha ao carregar o módulo do personagem.\nConfira Jogo/modules/scripts/player.gd."
+        error_label.position = Vector2(24, 24)
+        error_label.add_theme_color_override("font_color", Color.WHITE)
+        error_label.add_theme_color_override("font_shadow_color", Color.BLACK)
+        error_label.add_theme_constant_override("shadow_offset_x", 2)
+        error_label.add_theme_constant_override("shadow_offset_y", 2)
+        add_child(error_label)
         return
     player.set_script(player_script)
     player.position = Vector2(768, 768)
