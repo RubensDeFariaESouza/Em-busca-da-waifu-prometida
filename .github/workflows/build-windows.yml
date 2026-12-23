@@ -71,7 +71,7 @@ jobs:
               has_zip = any(p.is_file() and p.suffix.lower() == '.zip' for p in folder.iterdir())
               if not has_zip:
                   with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
-                      env.write('SKIP_BUILD=true\\n')
+                      env.write('SKIP_BUILD=true\n')
                   print('Nenhum ZIP em Atualizador/: evento de remoção; nenhuma exportação necessária.')
                   raise SystemExit(0)
               raise SystemExit('ERRO: existem ZIPs em Atualizador/, mas nenhum é válido ou contém versao.txt.')
