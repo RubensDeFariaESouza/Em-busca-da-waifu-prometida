@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: destiny-bond-windows-build
-  cancel-in-progress: true
+  # Não cancelar uma exportação em andamento quando outro ZIP chegar.
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -250,7 +251,30 @@ jobs:
             echo 'Nenhum arquivo de atualização mudou.'
           else
             git commit -m "chore: remover ZIPs antigos do Atualizador e publicar Proto $VERSION"
-            git push
+
+            # Outro push pode atualizar main enquanto a exportação acontece.
+            # Rebaseia o commit gerado sobre a versão mais recente e tenta publicar
+            # novamente, sem force-push e sem sobrescrever commits de terceiros.
+            published=false
+            for attempt in 1 2 3 4 5; do
+              echo "Publicação: tentativa $attempt/5"
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "::error::Não foi possível rebasear a publicação sobre origin/main. Nenhuma alteração remota foi sobrescrita."
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                published=true
+                break
+              fi
+              echo "main recebeu outro commit durante o push; nova tentativa..."
+              sleep 3
+            done
+            if [ "$published" != true ]; then
+              echo "::error::Falha ao publicar após 5 tentativas. O conteúdo remoto foi preservado."
+              exit 1
+            fi
           fi
       - name: Upload Windows package artifact
         uses: actions/upload-artifact@v4
