@@ -265,21 +265,6 @@ jobs:
             cd dist/package
             zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_Proto_${VERSION}_Windows_x64.zip" MeuJogoLauncher.exe versao.txt Jogo
           )
-      - name: Create one GitHub Release for this game version
-        if: ${{ env.SKIP_BUILD != 'true' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          TAG="v$VERSION"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::A Release $TAG já existe. O workflow não substituirá uma versão publicada."
-            exit 1
-          fi
-          test -s "release-assets/manifest.json"
-          test -s "release-assets/launcher-manifest.json"
-          test -s "release-assets/MeuJogoLauncher.exe"
-          gh release create "$TAG" release-assets/* --title "Destiny Bond Proto $VERSION" --notes "Versão $VERSION do Destiny Bond. Os manifestos desta Release direcionam o launcher para os arquivos desta mesma versão."
       - name: Validate update manifests and checksums
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
@@ -305,6 +290,21 @@ jobs:
           assert (package/'modules'/'scripts'/'game.gd').is_file()
           print('Manifestos, SHA-256 e módulos externos conferidos.')
           PY
+      - name: Create one GitHub Release for this game version
+        if: ${{ env.SKIP_BUILD != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::A Release $TAG já existe. O workflow não substituirá uma versão publicada."
+            exit 1
+          fi
+          test -s "release-assets/manifest.json"
+          test -s "release-assets/launcher-manifest.json"
+          test -s "release-assets/MeuJogoLauncher.exe"
+          gh release create "$TAG" release-assets/* --title "Destiny Bond Proto $VERSION" --notes "Versão $VERSION do Destiny Bond. Os manifestos desta Release direcionam o launcher para os arquivos desta mesma versão."
       - name: Keep only the processed ZIP in Atualizador
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
