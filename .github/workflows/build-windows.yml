@@ -1,12 +1,13 @@
-name: Destiny Bond - Build, Update and Backup
+name: Destiny Bond - Build and Publish Updates
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
     paths-ignore:
       - 'atualizacao/**'
       - 'baixar aqui/**'
       - 'backup/**'
+      - '.github/workflows/build-windows.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,209 +19,182 @@ concurrency:
 
 jobs:
   build:
-    name: Compile launcher and game, publish update
+    name: Export launcher and game, publish update files
     runs-on: ubuntu-latest
     timeout-minutes: 40
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Install tools
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y imagemagick fontconfig unzip zip rsync
-
-      - name: Clean previous published files (preserve backups)
-        shell: bash
+          sudo apt-get install -y imagemagick fontconfig unzip zip python3
+      - name: Select and extract highest-version source ZIP
         run: |
           set -euo pipefail
-          # Remove only generated/publication folders. Never touch backup/.
-          rm -rf -- "atualizacao" "baixar aqui"
-          mkdir -p -- "atualizacao" "baixar aqui" "backup"
-
+          python3 - <<'PY'
+          import pathlib, re, zipfile
+          candidates = []
+          for archive in pathlib.Path('.').glob('*.zip'):
+              try:
+                  with zipfile.ZipFile(archive) as z:
+                      if 'versao.txt' not in z.namelist() or z.testzip() is not None:
+                          continue
+                      version = z.read('versao.txt').decode('utf-8-sig').strip()
+                      if re.fullmatch(r'\d+\.\d+\.\d+', version):
+                          candidates.append((tuple(map(int, version.split('.'))), archive, version))
+              except (zipfile.BadZipFile, UnicodeDecodeError):
+                  continue
+          if not candidates:
+              raise SystemExit('ERRO: nenhum ZIP-fonte válido com versao.txt foi encontrado na raiz.')
+          _, archive, version = max(candidates, key=lambda item: item[0])
+          print(f'ZIP-fonte selecionado: {archive.name} | Proto {version}')
+          with zipfile.ZipFile(archive) as z:
+              z.extractall('.')
+          PY
+          test -f Launcher/project.godot
+          test -f Launcher/Jogo/project.godot
+          test -f Launcher/scripts/launcher.gd
+          test -f versao.txt
+      - name: Validate source version and launcher target
+        run: |
+          set -euo pipefail
+          VERSION="$(tr -d '\r\n ' < versao.txt)"
+          GAME_VERSION="$(tr -d '\r\n ' < Launcher/Jogo/versao.txt)"
+          LAUNCHER_VERSION="$(tr -d '\r\n ' < Launcher/versao.txt)"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$VERSION" = "$GAME_VERSION"
+          test "$VERSION" = "$LAUNCHER_VERSION"
+          GAME_EXE="Destiny_Bond_Proto_\${VERSION}.exe"
+          grep -Fq "Jogo/\${GAME_EXE}" Launcher/scripts/launcher.gd
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "GAME_EXE=$GAME_EXE" >> "$GITHUB_ENV"
+          echo "Versão validada: Proto $VERSION"
+      - name: Clean generated publication folders
+        run: |
+          set -euo pipefail
+          rm -rf -- atualizacao 'baixar aqui' dist
+          mkdir -p atualizacao/launcher 'baixar aqui' backup dist/package/Jogo
       - name: Download Godot 4.8 and Windows export templates
-        shell: bash
         run: |
           set -euo pipefail
-          VERSION="4.8-stable"
+          GODOT_VERSION='4.8-stable'
           mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v"$VERSION"_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/\${GODOT_VERSION}/Godot_v\${GODOT_VERSION}_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
           unzip -oq "$HOME/godot/godot.zip" -d "$HOME/godot"
-          chmod +x "$HOME/godot/Godot_v"$VERSION"_linux.x86_64"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/$VERSION/Godot_v"$VERSION"_export_templates.tpz" -o "$HOME/godot/templates.tpz"
+          chmod +x "$HOME/godot/Godot_v\${GODOT_VERSION}_linux.x86_64"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/\${GODOT_VERSION}/Godot_v\${GODOT_VERSION}_export_templates.tpz" -o "$HOME/godot/templates.tpz"
           mkdir -p "$HOME/godot/templates"
           unzip -oq "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
           cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
-
-      - name: Extract newest uploaded project ZIP
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive="$(find . -maxdepth 1 -type f -iname '*.zip' -printf '%T@ %p\n' | sort -nr | head -n 1 | cut -d' ' -f2-)"
-          if [[ -n "$archive" ]]; then
-            echo "ZIP selecionado: $archive"
-            # Validate the archive before extracting it.
-            unzip -tq "$archive"
-            unzip -oq "$archive" -d "$GITHUB_WORKSPACE"
-          else
-            echo "Nenhum ZIP na raiz; usando os arquivos já presentes no repositório."
-          fi
-          # Do not remove the input ZIP until extraction and project validation pass.
-          test -f Launcher/project.godot
-          test -f Launcher/Jogo/project.godot
-          if [[ -n "$archive" ]]; then
-            rm -f -- "$archive"
-            echo "ZIP de entrada removido após extração e validação."
-          fi
-
-      - name: Install canonical launcher updater
-        shell: bash
-        run: |
-          set -euo pipefail
-          # .github/launcher-updater.gd is the maintained source of truth.
-          # Install it into the extracted project before compiling the launcher.
-          test -s .github/launcher-updater.gd
-          mkdir -p Launcher/scripts
-          cp .github/launcher-updater.gd Launcher/scripts/launcher.gd
-          cmp -s .github/launcher-updater.gd Launcher/scripts/launcher.gd
-          echo "Updater instalado e conferido:"
-          sha256sum Launcher/scripts/launcher.gd
-
-      - name: Validate and repair PNG assets
-        shell: bash
+      - name: Validate PNG assets and custom font
         run: |
           set -euo pipefail
           while IFS= read -r -d '' file; do
-            if identify "$file" >/dev/null 2>&1; then
-              format="$(identify -format '%m' "$file" 2>/dev/null | head -n 1)"
-              if [[ "$format" != "PNG" ]]; then
-                temp="$file.converted.png"
-                convert "$file" "$temp"
-                mv "$temp" "$file"
-              fi
-            else
-              echo "ERRO: imagem PNG inválida: $file"
-              exit 1
+            identify "$file" >/dev/null 2>&1 || { echo "PNG inválido: $file"; exit 1; }
+            format="$(identify -format '%m' "$file" 2>/dev/null | head -n 1)"
+            if [[ "$format" != 'PNG' ]]; then
+              temp="$file.converted.png"
+              convert "$file" "$temp"
+              mv "$temp" "$file"
             fi
           done < <(find Launcher -type f -iname '*.png' -print0)
-
-      - name: Validate custom font
-        shell: bash
-        run: |
-          set -euo pipefail
           FONT="$(find Launcher -type f -iname 'VCR_OSD_MONO_1.001.ttf' -print -quit)"
-          test -n "$FONT" || { echo "ERRO: fonte VCR_OSD_MONO_1.001.ttf não encontrada."; exit 1; }
+          test -n "$FONT"
           fc-scan "$FONT" >/dev/null
-
       - name: Prepare Windows export presets
-        shell: bash
         run: |
           set -euo pipefail
           for preset in Launcher/export_presets.cfg Launcher/Jogo/export_presets.cfg; do
-            test -f "$preset" || { echo "ERRO: preset ausente: $preset"; exit 1; }
+            test -f "$preset"
             sed -i 's|^export_path=.*$|export_path=""|' "$preset"
           done
-          # O launcher incorpora os próprios dados; o jogo mantém EXE e PCK separados
-          # para que o atualizador baixe somente o componente que realmente mudou.
           sed -i 's|^binary_format/embed_pck=.*$|binary_format/embed_pck=true|' Launcher/export_presets.cfg
           sed -i 's|^binary_format/embed_pck=.*$|binary_format/embed_pck=false|' Launcher/Jogo/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/export_presets.cfg || printf '\nbinary_format/embed_pck=true\n' >> Launcher/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/Jogo/export_presets.cfg || printf '\nbinary_format/embed_pck=false\n' >> Launcher/Jogo/export_presets.cfg
-          mkdir -p dist/package/Jogo
-
-      - name: Import game project
+      - name: Import and export the game
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "$GITHUB_WORKSPACE/Launcher/Jogo" --quit
-
-      - name: Export game executable
+          GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
+          "$GODOT" --headless --editor --path "$GITHUB_WORKSPACE/Launcher/Jogo" --quit
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher/Jogo" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/Jogo/$GAME_EXE"
+          test -s "dist/package/Jogo/$GAME_EXE"
+          test -s "dist/package/Jogo/\${GAME_EXE%.exe}.pck"
+      - name: Import and export the launcher
         run: |
           set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "$GITHUB_WORKSPACE/Launcher/Jogo" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/Jogo/MeuJogo.exe"
-          test -s dist/package/Jogo/MeuJogo.exe
-          test -s dist/package/Jogo/MeuJogo.pck
-
-      - name: Import launcher project
-        run: |
-          set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --editor --path "$GITHUB_WORKSPACE/Launcher" --quit
-
-      - name: Export standalone launcher executable
-        run: |
-          set -euo pipefail
-          "$HOME/godot/Godot_v4.8-stable_linux.x86_64" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
+          GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
+          "$GODOT" --headless --editor --path "$GITHUB_WORKSPACE/Launcher" --quit
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
           test -s dist/package/MeuJogoLauncher.exe
-
-      - name: Assemble versioned update, launcher and backup
-        shell: bash
+      - name: Assemble game and launcher update payloads
         run: |
           set -euo pipefail
-          VERSION="$(tr -d '\r\n ' < versao.txt)"
-          test -n "$VERSION"
-          mkdir -p "atualizacao" "baixar aqui" "backup"
-          cp dist/package/MeuJogoLauncher.exe "baixar aqui/MeuJogoLauncher.exe"
-          mkdir -p "atualizacao/launcher"
-          cp dist/package/MeuJogoLauncher.exe "atualizacao/launcher/MeuJogoLauncher.exe"
-          cp dist/package/Jogo/MeuJogo.exe "atualizacao/MeuJogo.exe"
-          cp dist/package/Jogo/MeuJogo.pck "atualizacao/MeuJogo.pck"
-          printf '%s\n' "$VERSION" > "atualizacao/versao.txt"
+          cp "dist/package/Jogo/$GAME_EXE" "atualizacao/$GAME_EXE"
+          cp "dist/package/Jogo/\${GAME_EXE%.exe}.pck" "atualizacao/\${GAME_EXE%.exe}.pck"
+          printf '%s\n' "$VERSION" > atualizacao/versao.txt
+          cp dist/package/MeuJogoLauncher.exe atualizacao/launcher/MeuJogoLauncher.exe
+          cp dist/package/MeuJogoLauncher.exe 'baixar aqui/MeuJogoLauncher.exe'
+          cp versao.txt dist/package/versao.txt
+          cp Launcher/Jogo/versao.txt dist/package/Jogo/versao.txt
           python3 - <<'PY'
           import hashlib, json, pathlib
-          root = pathlib.Path("atualizacao")
-          version = pathlib.Path("versao.txt").read_text(encoding="utf-8").strip()
-          files = []
-          for path in sorted(p for p in root.iterdir() if p.is_file() and p.name != "manifest.json"):
-              data = path.read_bytes()
-              files.append({
-                  "path": path.relative_to(root).as_posix(),
-                  "size": len(data),
-                  "sha256": hashlib.sha256(data).hexdigest()
-              })
-          files.sort(key=lambda item: item["path"] == "versao.txt")
-          manifest = {"product": "Destiny Bond", "version": version, "files": files}
-          (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          launcher_path = root / "launcher" / "MeuJogoLauncher.exe"
-          launcher_data = launcher_path.read_bytes()
-          launcher_manifest = {
-              "product": "Destiny Bond Launcher",
-              "version": version,
-              "files": [{
-                  "path": "MeuJogoLauncher.exe",
-                  "size": len(launcher_data),
-                  "sha256": hashlib.sha256(launcher_data).hexdigest()
-              }]
-          }
-          (root / "launcher-manifest.json").write_text(
-              json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-          print("Manifesto do jogo: " + str(len(files)) + " arquivos; manifesto do launcher: 1 arquivo")
+          root = pathlib.Path('atualizacao')
+          version = pathlib.Path('versao.txt').read_text(encoding='utf-8').strip()
+          game_files = []
+          for path in sorted(root.iterdir()):
+              if path.is_file() and path.name not in {'manifest.json', 'launcher-manifest.json'}:
+                  data = path.read_bytes()
+                  game_files.append({'path': path.name, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+          game_files.sort(key=lambda item: item['path'] == 'versao.txt')
+          (root / 'manifest.json').write_text(json.dumps({'product': 'Destiny Bond', 'version': version, 'files': game_files}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          launcher_data = (root / 'launcher' / 'MeuJogoLauncher.exe').read_bytes()
+          launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'files': [{'path': 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}]}
+          (root / 'launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(f'Manifestos gerados: {len(game_files)} arquivos do jogo e 1 executável do launcher; Proto {version}.')
           PY
-          printf '%s\n' "$VERSION" > dist/package/Jogo/versao.txt
           (
             cd dist/package
-            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_"$VERSION"_Windows_x64.zip" MeuJogoLauncher.exe Jogo
+            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_Proto_\${VERSION}_Windows_x64.zip" MeuJogoLauncher.exe versao.txt Jogo
           )
-
-      - name: Publish folders to repository
-        shell: bash
+      - name: Validate update manifests and checksums
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "baixar aqui" atualizacao backup
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('atualizacao')
+          game = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
+          launcher = json.loads((root / 'launcher-manifest.json').read_text(encoding='utf-8'))
+          assert game['version'] == pathlib.Path('versao.txt').read_text(encoding='utf-8').strip()
+          assert launcher['version'] == game['version']
+          for entry in game['files']:
+              data = (root / entry['path']).read_bytes()
+              assert len(data) == entry['size']
+              assert hashlib.sha256(data).hexdigest() == entry['sha256']
+          entry = launcher['files'][0]
+          data = (root / 'launcher' / entry['path']).read_bytes()
+          assert len(data) == entry['size']
+          assert hashlib.sha256(data).hexdigest() == entry['sha256']
+          print('Manifestos e SHA-256 conferidos.')
+          PY
+      - name: Publish update folders to the repository
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add atualizacao 'baixar aqui' backup
           if git diff --cached --quiet; then
-            echo "Nenhum arquivo novo para publicar."
+            echo 'Nenhum arquivo de atualização mudou.'
           else
-            git commit -m "release: Destiny Bond $(tr -d '\r\n ' < versao.txt)"
+            git commit -m "release: Destiny Bond Proto $VERSION"
             git push
           fi
-
-      - name: Upload build package as an additional artifact
+      - name: Upload Windows package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Destiny-Bond-Windows-x64
+          name: Destiny-Bond-Proto-\${{ env.VERSION }}-Windows-x64
           path: dist/package/
           if-no-files-found: error
           retention-days: 90
