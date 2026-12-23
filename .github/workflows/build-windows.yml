@@ -32,13 +32,28 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import os, pathlib, re, shutil, zipfile
+          import os, pathlib, re, shutil, subprocess, zipfile
           folder = pathlib.Path('Atualizador')
           if not folder.is_dir():
               raise SystemExit('ERRO: a pasta Atualizador não existe na raiz do repositório.')
           candidates = []
+          changed = []
+          before = os.environ.get('GITHUB_EVENT_BEFORE', '')
+          current = os.environ.get('GITHUB_SHA', '')
+          if before and current and set(before) != {'0'}:
+              try:
+                  changed = subprocess.check_output(
+                      ['git', 'diff', '--name-only', before, current, '--', 'Atualizador'],
+                      text=True
+                  ).splitlines()
+              except subprocess.CalledProcessError:
+                  changed = []
+          changed_archives = {pathlib.Path(name).name for name in changed if name.lower().endswith('.zip')}
+          use_changed = bool(changed_archives)
           for archive in folder.iterdir():
               if not archive.is_file() or archive.suffix.lower() != '.zip':
+                  continue
+              if use_changed and archive.name not in changed_archives:
                   continue
               try:
                   with zipfile.ZipFile(archive) as z:
