@@ -12,7 +12,7 @@
       "path": "Destiny_Bond_Proto_1.1.1.pck",
       "target": "Jogo/Destiny_Bond_Proto_1.1.1.pck",
       "size": 5200,
-      "sha256": "6f13b30df8b0e352f298046c321e4cb8011d47445bc77d5b30b482d0fa3f280c"
+      "sha256": "6a9b83eca396f433a4d999fb853cdb79db44a355d446bfcedca4a4ec71c8d673"
     },
     {
       "path": "modules/SCENES_FORMAT.txt",
@@ -36,13 +36,13 @@
       "path": "modules/assets/bloco_colisao.png",
       "target": "Jogo/modules/assets/bloco_colisao.png",
       "size": 5144,
-      "sha256": "1e62d1bc11398ba5821e006058c6bf30ab8e03b91a614b9c793a5ddad21d2d3a"
+      "sha256": "26335885b22298b9ce19d15ff730455c11b47afc4f6ba9f83b49d80302e17482"
     },
     {
       "path": "modules/assets/bloco_colisao.png.import",
       "target": "Jogo/modules/assets/bloco_colisao.png.import",
       "size": 1063,
-      "sha256": "db038bf91b3ee657e7203181a100ffbcb40f4071f86c5ff4a32a1f8ca3a45e33"
+      "sha256": "45e426263c4957bc9fb98dfd48452bd59b0b0d55020c0070b1ebf5cdb6522845"
     },
     {
       "path": "modules/assets/botao_iniciar.png",
@@ -60,13 +60,13 @@
       "path": "modules/assets/mapa.png",
       "target": "Jogo/modules/assets/mapa.png",
       "size": 4295,
-      "sha256": "dbf7cfae244cbc0564cafaaf925d16a02c26429635d0fc6689d227f50f97587b"
+      "sha256": "dc08d54a86bd172acd7673fba1304622ec6ef6e68c2ec32a42166ba99bd338dd"
     },
     {
       "path": "modules/assets/mapa.png.import",
       "target": "Jogo/modules/assets/mapa.png.import",
-      "size": 1035,
-      "sha256": "50c32891c036238deb633be9a796a7003cf158b7b10ceea8ba0cf72795856f10"
+      "size": 1036,
+      "sha256": "c2454e6d2bb9c64dea2131883cd94bd85b3455cedeb16af2469a6b1e2d80edc5"
     },
     {
       "path": "modules/assets/personagem.png",
@@ -84,13 +84,13 @@
       "path": "modules/assets/tela_launcher.png",
       "target": "Jogo/modules/assets/tela_launcher.png",
       "size": 3096,
-      "sha256": "cc04c0d96403c99b7fad761ce275b55dda5ad02b888b84a99e6871a56168cdaf"
+      "sha256": "c7e6cc17e05e9ef5a26ed2c88609016294fe3cad7a56261dfe1001656f17f093"
     },
     {
       "path": "modules/assets/tela_launcher.png.import",
       "target": "Jogo/modules/assets/tela_launcher.png.import",
-      "size": 1063,
-      "sha256": "78597fcd8e420fa7bc3c33b74d424d960d2599b734518e6fed08441a697cf20f"
+      "size": 1062,
+      "sha256": "455c2b61da2d067e42b299fa57525d8fee3f5203f6da4a2d6ca9761970ffd588"
     },
     {
       "path": "modules/scenes/Game.scene.json",
