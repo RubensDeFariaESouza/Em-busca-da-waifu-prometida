@@ -3,11 +3,8 @@ name: Destiny Bond - Build and Publish Updates
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'atualizacao/**'
-      - 'baixar aqui/**'
-      - 'backup/**'
-      - '.github/workflows/build-windows.yml'
+    paths:
+      - 'Atualizador/**'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +17,7 @@ concurrency:
 jobs:
   build:
     name: Export launcher and game, publish update files
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: remover ZIPs antigos do Atualizador')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -30,28 +28,45 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y imagemagick fontconfig unzip zip python3
-      - name: Select and extract highest-version source ZIP
+      - name: Select and extract highest-version source ZIP from Atualizador
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import pathlib, re, zipfile
+          import pathlib, re, shutil, zipfile
+          folder = pathlib.Path('Atualizador')
+          if not folder.is_dir():
+              raise SystemExit('ERRO: a pasta Atualizador não existe na raiz do repositório.')
           candidates = []
-          for archive in pathlib.Path('.').glob('*.zip'):
+          for archive in folder.iterdir():
+              if not archive.is_file() or archive.suffix.lower() != '.zip':
+                  continue
               try:
                   with zipfile.ZipFile(archive) as z:
                       if 'versao.txt' not in z.namelist() or z.testzip() is not None:
                           continue
                       version = z.read('versao.txt').decode('utf-8-sig').strip()
-                      if re.fullmatch(r'\d+\.\d+\.\d+', version):
+                      if re.fullmatch(r'\\d+\\.\\d+\\.\\d+', version):
                           candidates.append((tuple(map(int, version.split('.'))), archive, version))
               except (zipfile.BadZipFile, UnicodeDecodeError):
                   continue
           if not candidates:
-              raise SystemExit('ERRO: nenhum ZIP-fonte válido com versao.txt foi encontrado na raiz.')
+              raise SystemExit('ERRO: nenhum ZIP-fonte válido com versao.txt foi encontrado em Atualizador/.')
           _, archive, version = max(candidates, key=lambda item: item[0])
-          print(f'ZIP-fonte selecionado: {archive.name} | Proto {version}')
+          print(f'ZIP-fonte selecionado: Atualizador/{archive.name} | Proto {version}')
+          source = pathlib.Path('/tmp/destiny-bond-source')
+          if source.exists():
+              shutil.rmtree(source)
+          source.mkdir(parents=True)
           with zipfile.ZipFile(archive) as z:
-              z.extractall('.')
+              z.extractall(source)
+          if not (source / 'Launcher/project.godot').is_file() or not (source / 'Launcher/Jogo/project.godot').is_file() or not (source / 'Launcher/scripts/launcher.gd').is_file() or not (source / 'versao.txt').is_file():
+              raise SystemExit('ERRO: o ZIP selecionado não contém a estrutura-fonte esperada.')
+          if pathlib.Path('Launcher').exists():
+              shutil.rmtree('Launcher')
+          shutil.copytree(source / 'Launcher', 'Launcher')
+          shutil.copy2(source / 'versao.txt', 'versao.txt')
+          with open('GITHUB_ENV', 'a', encoding='utf-8') as env:
+              env.write(f'SOURCE_ZIP_NAME={archive.name}\\n')
           PY
           test -f Launcher/project.godot
           test -f Launcher/Jogo/project.godot
@@ -150,8 +165,11 @@ jobs:
           for path in sorted(root.rglob('*')):
               if not path.is_file() or path.name in {'manifest.json', 'launcher-manifest.json'}:
                   continue
-              data = path.read_bytes()
               relative = path.relative_to(root).as_posix()
+              # O executável do launcher pertence exclusivamente ao manifesto próprio.
+              if relative == 'launcher/MeuJogoLauncher.exe' or relative.startswith('launcher/'):
+                  continue
+              data = path.read_bytes()
               target = 'Jogo/' + relative
               game_files.append({'path': relative, 'target': target, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
           required = {f'Destiny_Bond_Proto_{version}.exe', f'Destiny_Bond_Proto_{version}.pck', 'versao.txt', 'modules/scenes/Game.scene.json', 'modules/scripts/game.gd', 'modules/scripts/player.gd', 'modules/assets/personagem.png'}
@@ -192,12 +210,17 @@ jobs:
           assert (package/'modules'/'scripts'/'game.gd').is_file()
           print('Manifestos, SHA-256 e módulos externos conferidos.')
           PY
-      - name: Publish update folders to the repository
+      - name: Keep only the processed ZIP in Atualizador
+        run: |
+          set -euo pipefail
+          test -n "${SOURCE_ZIP_NAME:-}"
+          find Atualizador -maxdepth 1 -type f -iname '*.zip' ! -name "$SOURCE_ZIP_NAME" -delete
+      - name: Publish update folders and clean source ZIPs
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add atualizacao 'baixar aqui' backup
+          git add -A Atualizador atualizacao 'baixar aqui' backup
           if git diff --cached --quiet; then
             echo 'Nenhum arquivo de atualização mudou.'
           else
