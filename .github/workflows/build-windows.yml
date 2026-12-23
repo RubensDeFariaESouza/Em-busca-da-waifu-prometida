@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     name: Export launcher and game, publish update files
-    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore: remover ZIPs antigos do Atualizador')
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(toJSON(github.event.commits.*.added), '.zip') || contains(toJSON(github.event.commits.*.modified), '.zip') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -47,7 +47,7 @@ jobs:
           if before and current and set(before) != {'0'}:
               try:
                   changed = subprocess.check_output(
-                      ['git', 'diff', '--name-only', before, current, '--', 'Atualizador'],
+                      ['git', 'diff', '--diff-filter=ACMRT', '--name-only', before, current, '--', 'Atualizador'],
                       text=True
                   ).splitlines()
               except subprocess.CalledProcessError:
