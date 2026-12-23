@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import pathlib, re, shutil, zipfile
+          import os, pathlib, re, shutil, zipfile
           folder = pathlib.Path('Atualizador')
           if not folder.is_dir():
               raise SystemExit('ERRO: a pasta Atualizador não existe na raiz do repositório.')
@@ -45,7 +45,7 @@ jobs:
                       if 'versao.txt' not in z.namelist() or z.testzip() is not None:
                           continue
                       version = z.read('versao.txt').decode('utf-8-sig').strip()
-                      if re.fullmatch(r'\\d+\\.\\d+\\.\\d+', version):
+                      if re.fullmatch(r'\d+\.\d+\.\d+', version):
                           candidates.append((tuple(map(int, version.split('.'))), archive, version))
               except (zipfile.BadZipFile, UnicodeDecodeError):
                   continue
@@ -65,8 +65,8 @@ jobs:
               shutil.rmtree('Launcher')
           shutil.copytree(source / 'Launcher', 'Launcher')
           shutil.copy2(source / 'versao.txt', 'versao.txt')
-          with open('GITHUB_ENV', 'a', encoding='utf-8') as env:
-              env.write(f'SOURCE_ZIP_NAME={archive.name}\\n')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
+              env.write(f'SOURCE_ZIP_NAME={archive.name}\n')
           PY
           test -f Launcher/project.godot
           test -f Launcher/Jogo/project.godot
