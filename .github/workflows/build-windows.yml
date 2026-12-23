@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     name: Export launcher and game, publish update files
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(toJSON(github.event.commits.*.added), '.zip') || contains(toJSON(github.event.commits.*.modified), '.zip') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(join(github.event.head_commit.added, ','), '.zip') || contains(join(github.event.head_commit.modified, ','), '.zip') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
