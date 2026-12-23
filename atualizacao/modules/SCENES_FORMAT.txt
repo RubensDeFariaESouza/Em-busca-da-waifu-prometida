@@ -1,0 +1,16 @@
+CENAS MODULARES - DESTINY BOND
+
+Cada cena do jogo fica em um arquivo .scene.json dentro de modules/scenes/.
+O bootstrap interpreta os descritores e instancia os nós sem exigir que a cena esteja no PCK.
+
+Campos aceitos:
+- format: versão do formato (atualmente 1)
+- name: nome do nó raiz
+- type: classe Godot instanciável, por exemplo Node2D ou Control
+- script: caminho relativo a modules/, por exemplo scripts/game.gd
+- properties: dicionário de propriedades simples do nó
+- children: lista recursiva de descritores de nós filhos
+
+Scripts GDScript são carregados individualmente do disco e compilados em tempo de execução.
+Recursos binários são carregados por seus caminhos físicos (por exemplo Image.load para PNG).
+O único conteúdo de jogo embutido no PCK é o bootstrap necessário para iniciar a leitura dos módulos.

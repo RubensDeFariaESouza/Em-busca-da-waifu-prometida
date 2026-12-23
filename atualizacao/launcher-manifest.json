@@ -1,11 +1,11 @@
 {
   "product": "Destiny Bond Launcher",
-  "version": "1.0.11",
+  "version": "1.1.0",
   "files": [
     {
       "path": "MeuJogoLauncher.exe",
-      "size": 104854824,
-      "sha256": "ebab03ee69d1f82bbfbae5ec658eac702d7750d3baed0f338a46085217b64ab4"
+      "size": 104856424,
+      "sha256": "7b4eb175573736b3e9db074dd48f0506da59a95342c31d27e1408cfdf5bd7268"
     }
   ]
 }
