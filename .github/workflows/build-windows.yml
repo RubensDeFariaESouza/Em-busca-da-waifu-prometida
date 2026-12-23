@@ -298,13 +298,28 @@ jobs:
           set -euo pipefail
           TAG="v$VERSION"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::A Release $TAG já existe. O workflow não substituirá uma versão publicada."
-            exit 1
+            echo "A Release $TAG já existe; completando somente assets ausentes, sem substituir os existentes."
+            for asset in release-assets/*; do
+              asset_name="$(basename "$asset")"
+              if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$asset_name"; then
+                gh release upload "$TAG" "$asset"
+              fi
+            done
+          else
+            LATEST_TAG="$(gh api repos/$GITHUB_REPOSITORY/releases/latest --jq '.tag_name' 2>/dev/null || true)"
+            LATEST_VERSION="${LATEST_TAG#v}"
+            if [ -n "$LATEST_VERSION" ]; then
+              NEWEST="$(printf '%s\\n%s\\n' "$LATEST_VERSION" "$VERSION" | sort -V | tail -n 1)"
+              if [ "$NEWEST" != "$VERSION" ]; then
+                echo "::error::A versão $VERSION é anterior à última Release ($LATEST_TAG). Publicação interrompida para impedir regressão."
+                exit 1
+              fi
+            fi
+            test -s "release-assets/manifest.json"
+            test -s "release-assets/launcher-manifest.json"
+            test -s "release-assets/MeuJogoLauncher.exe"
+            gh release create "$TAG" release-assets/* --title "Destiny Bond Proto $VERSION" --notes "Versão $VERSION do Destiny Bond. Os manifestos desta Release direcionam o launcher para os arquivos desta mesma versão."
           fi
-          test -s "release-assets/manifest.json"
-          test -s "release-assets/launcher-manifest.json"
-          test -s "release-assets/MeuJogoLauncher.exe"
-          gh release create "$TAG" release-assets/* --title "Destiny Bond Proto $VERSION" --notes "Versão $VERSION do Destiny Bond. Os manifestos desta Release direcionam o launcher para os arquivos desta mesma versão."
       - name: Keep only the processed ZIP in Atualizador
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
