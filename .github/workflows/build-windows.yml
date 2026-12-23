@@ -224,7 +224,7 @@ jobs:
           if git diff --cached --quiet; then
             echo 'Nenhum arquivo de atualização mudou.'
           else
-            git commit -m "release: Destiny Bond Proto $VERSION"
+            git commit -m "chore: remover ZIPs antigos do Atualizador e publicar Proto $VERSION"
             git push
           fi
       - name: Upload Windows package artifact
