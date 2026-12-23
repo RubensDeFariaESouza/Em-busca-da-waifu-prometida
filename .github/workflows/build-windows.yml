@@ -170,6 +170,8 @@ jobs:
             sed -i 's|^export_path=.*$|export_path=""|' "$preset"
           done
           sed -i 's|^binary_format/embed_pck=.*$|binary_format/embed_pck=true|' Launcher/export_presets.cfg
+          # Evita que o wrapper de console faça o launcher ultrapassar o limite de 100 MiB do GitHub.
+          sed -i 's|^debug/export_console_wrapper=.*$|debug/export_console_wrapper=0|' Launcher/export_presets.cfg
           sed -i 's|^binary_format/embed_pck=.*$|binary_format/embed_pck=false|' Launcher/Jogo/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/export_presets.cfg || printf '\nbinary_format/embed_pck=true\n' >> Launcher/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/Jogo/export_presets.cfg || printf '\nbinary_format/embed_pck=false\n' >> Launcher/Jogo/export_presets.cfg
@@ -192,6 +194,12 @@ jobs:
           "$GODOT" --headless --editor --path "$GITHUB_WORKSPACE/Launcher" --quit
           "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
           test -s dist/package/MeuJogoLauncher.exe
+          LAUNCHER_BYTES="$(stat -c '%s' dist/package/MeuJogoLauncher.exe)"
+          if [ "$LAUNCHER_BYTES" -ge 104857600 ]; then
+            echo "::error::Launcher exportado tem $LAUNCHER_BYTES bytes e atinge/ultrapassa o limite de 100 MiB do GitHub. A publicação foi interrompida antes do commit."
+            exit 1
+          fi
+          echo "Tamanho do launcher validado: $LAUNCHER_BYTES bytes (abaixo de 100 MiB)."
       - name: Remove previous update payload before publishing new files
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
