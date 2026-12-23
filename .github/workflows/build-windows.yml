@@ -158,7 +158,7 @@ jobs:
           if not required.issubset({item['path'] for item in game_files}):
               raise SystemExit('Payload modular incompleto: faltam arquivos obrigatórios.')
           game_files.sort(key=lambda item: item['path'] == 'versao.txt')
-          (root / 'manifest.json').write_text(json.dumps({'product': 'Destiny Bond', 'version': version, 'files': game_files}, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          (root / 'manifest.json').write_text(json.dumps({'product': 'Destiny Bond', 'version': version, 'files': game_files}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           launcher_data = (root / 'launcher' / 'MeuJogoLauncher.exe').read_bytes()
           launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'files': [{'path': 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}]}
           (root / 'launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
