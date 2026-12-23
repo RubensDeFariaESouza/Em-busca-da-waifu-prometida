@@ -29,6 +29,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick fontconfig unzip zip python3
       - name: Select and extract highest-version source ZIP from Atualizador
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -38,8 +41,8 @@ jobs:
               raise SystemExit('ERRO: a pasta Atualizador não existe na raiz do repositório.')
           candidates = []
           changed = []
-          before = os.environ.get('GITHUB_EVENT_BEFORE', '')
-          current = os.environ.get('GITHUB_SHA', '')
+          before = os.environ.get('BEFORE_SHA', '')
+          current = os.environ.get('CURRENT_SHA', '')
           if before and current and set(before) != {'0'}:
               try:
                   changed = subprocess.check_output(
@@ -161,6 +164,13 @@ jobs:
           "$GODOT" --headless --editor --path "$GITHUB_WORKSPACE/Launcher" --quit
           "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
           test -s dist/package/MeuJogoLauncher.exe
+      - name: Remove previous update payload before publishing new files
+        run: |
+          set -euo pipefail
+          # Limpa também os arquivos rastreados no checkout; o git add -A
+          # registrará as exclusões dos payloads antigos junto dos novos.
+          rm -rf -- atualizacao
+          mkdir -p atualizacao/launcher
       - name: Assemble game and launcher update payloads
         run: |
           set -euo pipefail
