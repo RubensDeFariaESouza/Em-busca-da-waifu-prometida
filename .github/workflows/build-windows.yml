@@ -57,7 +57,7 @@ jobs:
           head_message = os.environ.get('HEAD_COMMIT_MESSAGE', '')
           if event_name == 'push' and head_message.startswith('chore: remover ZIPs antigos do Atualizador e publicar Proto '):
               with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
-                  env.write('SKIP_BUILD=true\\n')
+                  env.write('SKIP_BUILD=true\n')
               print('Commit automático de publicação detectado; evitando uma segunda execução.')
               raise SystemExit(0)
           changed_archives = {pathlib.Path(name).name for name in changed if name.lower().endswith('.zip')}
@@ -65,7 +65,7 @@ jobs:
           present_changed_archives = {name for name in changed_archives if (folder / name).is_file()}
           if use_changed and not present_changed_archives:
               with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env:
-                  env.write('SKIP_BUILD=true\\n')
+                  env.write('SKIP_BUILD=true\n')
               print('O evento apenas removeu ZIP(s); nenhuma fonte nova para processar.')
               raise SystemExit(0)
           for archive in folder.iterdir():
