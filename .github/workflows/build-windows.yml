@@ -206,11 +206,11 @@ jobs:
           # O launcher só precisa dos recursos referenciados por sua própria cena inicial.
           # O jogo é baixado e instalado separadamente em Jogo/, portanto não pode entrar
           # no PCK embutido do launcher.
-          sed -i 's|^export_filter=.*$|export_filter="resources"|' Launcher/export_presets.cfg
+          sed -i 's|^export_filter=.*$|export_filter="all_resources"|' Launcher/export_presets.cfg
           sed -i 's|^exclude_filter=.*$|exclude_filter="Jogo/*"|' Launcher/export_presets.cfg
           sed -i 's|^binary_format/embed_pck=.*$|binary_format/embed_pck=false|' Launcher/Jogo/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/export_presets.cfg || printf '\nbinary_format/embed_pck=true\n' >> Launcher/export_presets.cfg
-          grep -Fqx 'export_filter="resources"' Launcher/export_presets.cfg
+          grep -Fqx 'export_filter="all_resources"' Launcher/export_presets.cfg
           grep -Fqx 'exclude_filter="Jogo/*"' Launcher/export_presets.cfg
           grep -q '^binary_format/embed_pck=' Launcher/Jogo/export_presets.cfg || printf '\nbinary_format/embed_pck=false\n' >> Launcher/Jogo/export_presets.cfg
       - name: Import and export the game
