@@ -66,8 +66,8 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           test "$VERSION" = "$GAME_VERSION"
           test "$VERSION" = "$LAUNCHER_VERSION"
-          GAME_EXE="Destiny_Bond_Proto_\${VERSION}.exe"
-          grep -Fq "Jogo/\${GAME_EXE}" Launcher/scripts/launcher.gd
+          GAME_EXE="Destiny_Bond_Proto_${VERSION}.exe"
+          grep -Fq "Jogo/${GAME_EXE}" Launcher/scripts/launcher.gd
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "GAME_EXE=$GAME_EXE" >> "$GITHUB_ENV"
           echo "Versão validada: Proto $VERSION"
@@ -81,10 +81,10 @@ jobs:
           set -euo pipefail
           GODOT_VERSION='4.8-stable'
           mkdir -p "$HOME/godot" "$HOME/.local/share/godot/export_templates/4.8.stable"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/\${GODOT_VERSION}/Godot_v\${GODOT_VERSION}_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o "$HOME/godot/godot.zip"
           unzip -oq "$HOME/godot/godot.zip" -d "$HOME/godot"
-          chmod +x "$HOME/godot/Godot_v\${GODOT_VERSION}_linux.x86_64"
-          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/\${GODOT_VERSION}/Godot_v\${GODOT_VERSION}_export_templates.tpz" -o "$HOME/godot/templates.tpz"
+          chmod +x "$HOME/godot/Godot_v${GODOT_VERSION}_linux.x86_64"
+          curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -o "$HOME/godot/templates.tpz"
           mkdir -p "$HOME/godot/templates"
           unzip -oq "$HOME/godot/templates.tpz" -d "$HOME/godot/templates"
           cp -a "$HOME/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.8.stable/"
@@ -121,7 +121,7 @@ jobs:
           "$GODOT" --headless --editor --path "$GITHUB_WORKSPACE/Launcher/Jogo" --quit
           "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher/Jogo" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/Jogo/$GAME_EXE"
           test -s "dist/package/Jogo/$GAME_EXE"
-          test -s "dist/package/Jogo/\${GAME_EXE%.exe}.pck"
+          test -s "dist/package/Jogo/${GAME_EXE%.exe}.pck"
       - name: Import and export the launcher
         run: |
           set -euo pipefail
@@ -133,7 +133,7 @@ jobs:
         run: |
           set -euo pipefail
           cp "dist/package/Jogo/$GAME_EXE" "atualizacao/$GAME_EXE"
-          cp "dist/package/Jogo/\${GAME_EXE%.exe}.pck" "atualizacao/\${GAME_EXE%.exe}.pck"
+          cp "dist/package/Jogo/${GAME_EXE%.exe}.pck" "atualizacao/${GAME_EXE%.exe}.pck"
           printf '%s\n' "$VERSION" > atualizacao/versao.txt
           cp dist/package/MeuJogoLauncher.exe atualizacao/launcher/MeuJogoLauncher.exe
           cp dist/package/MeuJogoLauncher.exe 'baixar aqui/MeuJogoLauncher.exe'
@@ -157,7 +157,7 @@ jobs:
           PY
           (
             cd dist/package
-            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_Proto_\${VERSION}_Windows_x64.zip" MeuJogoLauncher.exe versao.txt Jogo
+            zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_Proto_${VERSION}_Windows_x64.zip" MeuJogoLauncher.exe versao.txt Jogo
           )
       - name: Validate update manifests and checksums
         run: |
@@ -194,7 +194,7 @@ jobs:
       - name: Upload Windows package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Destiny-Bond-Proto-\${{ env.VERSION }}-Windows-x64
+          name: Destiny-Bond-Proto-${{ env.VERSION }}-Windows-x64
           path: dist/package/
           if-no-files-found: error
           retention-days: 90
