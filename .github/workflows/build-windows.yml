@@ -130,8 +130,8 @@ jobs:
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
-          rm -rf -- atualizacao 'baixar aqui' dist
-          mkdir -p atualizacao/launcher 'baixar aqui' backup dist/package/Jogo
+          rm -rf -- atualizacao 'baixar aqui' dist release-assets
+          mkdir -p atualizacao/launcher 'baixar aqui' backup dist/package/Jogo release-assets
       - name: Download Godot 4.8 and Windows export templates
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
@@ -228,34 +228,58 @@ jobs:
           cp Launcher/Jogo/versao.txt dist/package/Jogo/versao.txt
           cp -a dist/package/Jogo/modules atualizacao/modules
           python3 - <<'PY'
-          import hashlib, json, pathlib
+          import hashlib, json, pathlib, shutil
           root = pathlib.Path('atualizacao')
+          assets = pathlib.Path('release-assets')
+          assets.mkdir(exist_ok=True)
           version = pathlib.Path('versao.txt').read_text(encoding='utf-8').strip()
+          tag = 'v' + version
+          base = f'https://github.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/releases/download/{tag}/'
           game_files = []
           for path in sorted(root.rglob('*')):
               if not path.is_file() or path.name in {'manifest.json', 'launcher-manifest.json'}:
                   continue
               relative = path.relative_to(root).as_posix()
-              # O executável do launcher pertence exclusivamente ao manifesto próprio.
               if relative == 'launcher/MeuJogoLauncher.exe' or relative.startswith('launcher/'):
                   continue
               data = path.read_bytes()
+              asset_name = 'file_' + hashlib.sha256(relative.encode('utf-8')).hexdigest()[:16] + '_' + path.name
+              shutil.copy2(path, assets / asset_name)
               target = 'Jogo/' + relative
-              game_files.append({'path': relative, 'target': target, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+              game_files.append({'path': relative, 'target': target, 'asset': asset_name, 'download_url': base + asset_name, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
           required = {f'Destiny_Bond_Proto_{version}.exe', f'Destiny_Bond_Proto_{version}.pck', 'versao.txt', 'modules/scenes/Game.scene.json', 'modules/scripts/game.gd', 'modules/scripts/player.gd', 'modules/assets/personagem.png'}
           if not required.issubset({item['path'] for item in game_files}):
               raise SystemExit('Payload modular incompleto: faltam arquivos obrigatórios.')
           game_files.sort(key=lambda item: item['path'] == 'versao.txt')
-          (root / 'manifest.json').write_text(json.dumps({'product': 'Destiny Bond', 'version': version, 'files': game_files}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          (assets / 'manifest.json').write_text(json.dumps({'product': 'Destiny Bond', 'version': version, 'files': game_files}, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          (root / 'manifest.json').write_text(json.dumps({'product': 'Destiny Bond', 'version': version, 'files': game_files}, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
           launcher_data = (root / 'launcher' / 'MeuJogoLauncher.exe').read_bytes()
-          launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'files': [{'path': 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}]}
-          (root / 'launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          print(f'Manifestos gerados: {len(game_files)} arquivos do jogo e 1 executável do launcher; Proto {version}.')
-          PY
+          launcher_asset = 'MeuJogoLauncher.exe'
+          shutil.copy2(root / 'launcher' / launcher_asset, assets / launcher_asset)
+          launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'files': [{'path': launcher_asset, 'asset': launcher_asset, 'download_url': base + launcher_asset, 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}]}
+          (assets / 'launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          (root / 'launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')
+          print(f'Manifestos para Release gerados: {len(game_files)} arquivos do jogo e 1 executável do launcher; Proto {version}.')
+          PYY
           (
             cd dist/package
             zip -qr "$GITHUB_WORKSPACE/backup/Destiny_Bond_Proto_${VERSION}_Windows_x64.zip" MeuJogoLauncher.exe versao.txt Jogo
           )
+      - name: Create one GitHub Release for this game version
+        if: ${{ env.SKIP_BUILD != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::A Release $TAG já existe. O workflow não substituirá uma versão publicada."
+            exit 1
+          fi
+          test -s "release-assets/manifest.json"
+          test -s "release-assets/launcher-manifest.json"
+          test -s "release-assets/MeuJogoLauncher.exe"
+          gh release create "$TAG" release-assets/* --title "Destiny Bond Proto $VERSION" --notes "Versão $VERSION do Destiny Bond. Os manifestos desta Release direcionam o launcher para os arquivos desta mesma versão."
       - name: Validate update manifests and checksums
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
