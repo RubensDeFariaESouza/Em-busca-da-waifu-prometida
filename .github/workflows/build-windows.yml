@@ -274,6 +274,10 @@ jobs:
               if size >= 100 * 1024 * 1024:
                   raise SystemExit(f'ERRO: {archive_path.name} ultrapassa o limite de 100 MiB do GitHub ({size} bytes).')
               shutil.copy2(archive_path, artifact / archive_path.name)
+          download_here = pathlib.Path('baixar aqui')
+          download_here.mkdir(parents=True, exist_ok=True)
+          if archive_path.name.startswith('Destiny-Bond-Launcher-'):
+              shutil.copy2(archive_path, download_here / 'Destiny-Bond-Launcher.zip')
 
           game_zip_data = game_zip.read_bytes()
           launcher_zip_data = launcher_zip.read_bytes()
@@ -356,7 +360,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A Atualizador atualizacao
+          git add -A Atualizador atualizacao 'baixar aqui'
           if git diff --cached --quiet; then
             echo 'Nenhum arquivo de atualização mudou.'
           else
