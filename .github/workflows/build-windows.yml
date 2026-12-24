@@ -264,7 +264,7 @@ jobs:
                           part_path = output / part_name
                           part_path.write_bytes(chunk)
                           part_hash = hashlib.sha256(chunk).hexdigest()
-                          parts.append({'index': index, 'count': None, 'file': part_name, 'download_url': repository_raw + part_name, 'size': len(chunk), 'sha256': part_hash})
+                          parts.append({'package_id': package_id, 'source_file': filename, 'index': index, 'count': None, 'file': part_name, 'download_url': repository_raw + part_name, 'size': len(chunk), 'sha256': part_hash})
                           shutil.copy2(part_path, artifact / part_name)
                           index += 1
                   for part in parts:
@@ -313,7 +313,7 @@ jobs:
                   chunk = launcher_bytes[offset:offset + MAX_PART]
                   part_name = f'{launcher_zip_name}.part{index:03d}'
                   (output / part_name).write_bytes(chunk)
-                  parts.append({'index': index, 'count': None, 'file': part_name, 'download_url': repository_raw + part_name, 'size': len(chunk), 'sha256': hashlib.sha256(chunk).hexdigest()})
+                  parts.append({'package_id': 'launcher', 'source_file': launcher_zip_name, 'index': index, 'count': None, 'file': part_name, 'download_url': repository_raw + part_name, 'size': len(chunk), 'sha256': hashlib.sha256(chunk).hexdigest()})
                   shutil.copy2(output / part_name, artifact / part_name)
               for part in parts:
                   part['count'] = len(parts)
@@ -351,7 +351,7 @@ jobs:
               parts = descriptor.get('parts', [])
               if parts:
                   assert [part['index'] for part in parts] == list(range(1, len(parts) + 1))
-                  assert all(part['count'] == len(parts) and part['size'] <= 95 * 1024 * 1024 for part in parts)
+                  assert all(part['count'] == len(parts) and part['index'] == i + 1 and part['source_file'] == descriptor['file'] and part['package_id'] == descriptor.get('id', 'launcher') and part['size'] <= 95 * 1024 * 1024 for i, part in enumerate(parts))
                   with tempfile.NamedTemporaryFile() as assembled:
                       digest = hashlib.sha256()
                       total = 0
