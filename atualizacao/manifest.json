@@ -1,23 +1,23 @@
 {
   "product": "Destiny Bond",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "full_package": {
     "id": "full",
-    "file": "Destiny-Bond-Proto-1.5.3-Windows-x64.zip",
-    "size": 37547950,
-    "sha256": "5b6886b97274dbf812547e7c3f999b36e8449ec7f1b19d825790047edf83006e",
+    "file": "Destiny-Bond-Proto-1.5.4-Windows-x64.zip",
+    "size": 37547947,
+    "sha256": "b60f3dd8374cbdb291db5e24993bd11e803b2c476268eab61d9b6878d25ce867",
     "files": [
       {
-        "path": "Destiny_Bond_Proto_1.5.3.exe",
-        "target": "Jogo/Destiny_Bond_Proto_1.5.3.exe",
+        "path": "Destiny_Bond_Proto_1.5.4.exe",
+        "target": "Jogo/Destiny_Bond_Proto_1.5.4.exe",
         "size": 104403968,
-        "sha256": "cbeb3a783869d265c66733a3e6caa4a195bc071e56b69d6737cdd8d98e3307d6"
+        "sha256": "c9ec50d511e1add8710d79e43d0dcb96bf1d31de621148e382dec3cc7036e212"
       },
       {
-        "path": "Destiny_Bond_Proto_1.5.3.pck",
-        "target": "Jogo/Destiny_Bond_Proto_1.5.3.pck",
+        "path": "Destiny_Bond_Proto_1.5.4.pck",
+        "target": "Jogo/Destiny_Bond_Proto_1.5.4.pck",
         "size": 5840,
-        "sha256": "f48b8a584d139f80560e5ada97f8d3e70a76a474861ca545ec8a2016fc9e77b7"
+        "sha256": "b7a801d1b2162f3c5dbcce8d58fddb4d6ad9086370d53838185e72d041a13d5b"
       },
       {
         "path": "modules/SCENES_FORMAT.txt",
@@ -35,19 +35,19 @@
         "path": "modules/assets/VCR_OSD_MONO_1.001.ttf.import",
         "target": "Jogo/modules/assets/VCR_OSD_MONO_1.001.ttf.import",
         "size": 794,
-        "sha256": "a25d760bad38ed9544287bed7d4b7b851e9a388d12bd3f8679b77272d64f07ef"
+        "sha256": "336e2a4a0fc01dd9d717d3f48131d2f3589958737225be51adb1fb520fcc953d"
       },
       {
         "path": "modules/assets/bloco_colisao.png",
         "target": "Jogo/modules/assets/bloco_colisao.png",
         "size": 5144,
-        "sha256": "d53591b1631bec1b38c0757134019e1350714c2bfee36363f93cf75f45ad5e6b"
+        "sha256": "4255b6b55c686735f0a9b31e551e9964ccd82426c718fe7644e543d65e726ca4"
       },
       {
         "path": "modules/assets/bloco_colisao.png.import",
         "target": "Jogo/modules/assets/bloco_colisao.png.import",
         "size": 1063,
-        "sha256": "c266e1f38b09648aacc1b87fcb3751cc01b6adc99d5ea769992e8865185bdd48"
+        "sha256": "16481122999bb380a8d0763eda0049171c29ad38e58c5d0b7efe782f4687e790"
       },
       {
         "path": "modules/assets/botao_iniciar.png",
@@ -59,19 +59,19 @@
         "path": "modules/assets/botao_iniciar.png.import",
         "target": "Jogo/modules/assets/botao_iniciar.png.import",
         "size": 1063,
-        "sha256": "b53b4470a1dab0a90a5a6a3b58a97626a2f8d31b75c8ce53ee6cd528c73dcae7"
+        "sha256": "30fbd8aa9a8b8c6dc11bf4fff0301dd49e86820b9403f15fc531e870e4490f07"
       },
       {
         "path": "modules/assets/mapa.png",
         "target": "Jogo/modules/assets/mapa.png",
         "size": 4295,
-        "sha256": "64e2d4949e826452e70de17ab7c634609c39e584616b4c529656d07f139b59ed"
+        "sha256": "6ff254fe820a11ceba752f14a19ce3a958bc5fc6ec1a45cb3d58397dcddd0d04"
       },
       {
         "path": "modules/assets/mapa.png.import",
         "target": "Jogo/modules/assets/mapa.png.import",
         "size": 1036,
-        "sha256": "64ea4fa1423dd0d7801482073d2e054a99246a6c31f2f5e8b5820aaaf0ffbea0"
+        "sha256": "3108a1aa7cf4b52cb386e06437b3afc23f9c52d18c22297921bcf190dea82996"
       },
       {
         "path": "modules/assets/personagem.png",
@@ -82,20 +82,20 @@
       {
         "path": "modules/assets/personagem.png.import",
         "target": "Jogo/modules/assets/personagem.png.import",
-        "size": 1054,
-        "sha256": "fdad867a1231212e318675c6c4a264aaa7666c6ab51ed9e92f4c58fa43c4bb0b"
+        "size": 1053,
+        "sha256": "793dbe7e7a65d713f1826f424a0ebb2ab03bb4049794b47de7636e823eb3e108"
       },
       {
         "path": "modules/assets/tela_launcher.png",
         "target": "Jogo/modules/assets/tela_launcher.png",
         "size": 3096,
-        "sha256": "49782cbfbaeb5306cfb919a1961711d6621bdeed1eb85b3307932031436d50cc"
+        "sha256": "61c09301ad8c8037af963fcfa9f3b267fec82f8c4117d8a8788a6527d6cfe804"
       },
       {
         "path": "modules/assets/tela_launcher.png.import",
         "target": "Jogo/modules/assets/tela_launcher.png.import",
         "size": 1063,
-        "sha256": "4708e713bb0ff9077d9b75e34b8a911ab432358cc0fa9b699865991f952e4f23"
+        "sha256": "94b3b3860674278d16e449c6f13043b48a14412d46bf343753c5e51b010229ac"
       },
       {
         "path": "modules/scenes/Game.scene.json",
@@ -113,7 +113,7 @@
         "path": "modules/scripts/game.gd.uid",
         "target": "Jogo/modules/scripts/game.gd.uid",
         "size": 20,
-        "sha256": "cb9ac0948685aea1b736bd188f3bb015660379a828820a9d70d87de8df07a5d2"
+        "sha256": "40de9a7870cbb19f5a98fee7b45679dcf2299859ea6fce4ea466ad12b4ee95a8"
       },
       {
         "path": "modules/scripts/player.gd",
@@ -124,36 +124,36 @@
       {
         "path": "modules/scripts/player.gd.uid",
         "target": "Jogo/modules/scripts/player.gd.uid",
-        "size": 20,
-        "sha256": "089640c7763f2078958b7d7ffadde18235961dca2a57b7e1add32ea3547e2a4e"
+        "size": 19,
+        "sha256": "d902c1e261f9863d64888becf14c7fab1228cafe4138e5b5b07ad42a7ddf759d"
       },
       {
         "path": "versao.txt",
         "target": "Jogo/versao.txt",
         "size": 6,
-        "sha256": "c03e3824001f39b9518249b8d6522422fc4de7227e12a568c0164662b03b7758"
+        "sha256": "879a67a197446479e783c8e22a58681fed324f09eac1ce808f6a5a4c5e1894ad"
       }
     ],
-    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.3-Windows-x64.zip"
+    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.4-Windows-x64.zip"
   },
   "packages": [
     {
       "id": "core",
-      "file": "Destiny-Bond-Proto-1.5.3-Core-Windows-x64.zip",
+      "file": "Destiny-Bond-Proto-1.5.4-Core-Windows-x64.zip",
       "size": 37296382,
-      "sha256": "de70207599f272df28742b66de8a7161aa74fdeea0e804275b3385019d63cc3b",
+      "sha256": "4f691d97ca2eca666fcadf9d70789dab2a707cdf8d86300fc3dcf9ae38de2662",
       "files": [
         {
-          "path": "Destiny_Bond_Proto_1.5.3.exe",
-          "target": "Jogo/Destiny_Bond_Proto_1.5.3.exe",
+          "path": "Destiny_Bond_Proto_1.5.4.exe",
+          "target": "Jogo/Destiny_Bond_Proto_1.5.4.exe",
           "size": 104403968,
-          "sha256": "cbeb3a783869d265c66733a3e6caa4a195bc071e56b69d6737cdd8d98e3307d6"
+          "sha256": "c9ec50d511e1add8710d79e43d0dcb96bf1d31de621148e382dec3cc7036e212"
         },
         {
-          "path": "Destiny_Bond_Proto_1.5.3.pck",
-          "target": "Jogo/Destiny_Bond_Proto_1.5.3.pck",
+          "path": "Destiny_Bond_Proto_1.5.4.pck",
+          "target": "Jogo/Destiny_Bond_Proto_1.5.4.pck",
           "size": 5840,
-          "sha256": "f48b8a584d139f80560e5ada97f8d3e70a76a474861ca545ec8a2016fc9e77b7"
+          "sha256": "b7a801d1b2162f3c5dbcce8d58fddb4d6ad9086370d53838185e72d041a13d5b"
         },
         {
           "path": "modules/SCENES_FORMAT.txt",
@@ -165,16 +165,16 @@
           "path": "versao.txt",
           "target": "Jogo/versao.txt",
           "size": 6,
-          "sha256": "c03e3824001f39b9518249b8d6522422fc4de7227e12a568c0164662b03b7758"
+          "sha256": "879a67a197446479e783c8e22a58681fed324f09eac1ce808f6a5a4c5e1894ad"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.3-Core-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.4-Core-Windows-x64.zip"
     },
     {
       "id": "assets",
-      "file": "Destiny-Bond-Proto-1.5.3-Assets-Windows-x64.zip",
-      "size": 248676,
-      "sha256": "c1e3a04193d5fc3ea9ae2fd65504a63046ce8fb11bf36cd7a1eb4bd171d1b3e2",
+      "file": "Destiny-Bond-Proto-1.5.4-Assets-Windows-x64.zip",
+      "size": 248674,
+      "sha256": "7176ffc9315b5264303ea9a7103707b8465588c4e1abb5d499d69b1d7a8f1ff6",
       "files": [
         {
           "path": "modules/assets/VCR_OSD_MONO_1.001.ttf",
@@ -186,19 +186,19 @@
           "path": "modules/assets/VCR_OSD_MONO_1.001.ttf.import",
           "target": "Jogo/modules/assets/VCR_OSD_MONO_1.001.ttf.import",
           "size": 794,
-          "sha256": "a25d760bad38ed9544287bed7d4b7b851e9a388d12bd3f8679b77272d64f07ef"
+          "sha256": "336e2a4a0fc01dd9d717d3f48131d2f3589958737225be51adb1fb520fcc953d"
         },
         {
           "path": "modules/assets/bloco_colisao.png",
           "target": "Jogo/modules/assets/bloco_colisao.png",
           "size": 5144,
-          "sha256": "d53591b1631bec1b38c0757134019e1350714c2bfee36363f93cf75f45ad5e6b"
+          "sha256": "4255b6b55c686735f0a9b31e551e9964ccd82426c718fe7644e543d65e726ca4"
         },
         {
           "path": "modules/assets/bloco_colisao.png.import",
           "target": "Jogo/modules/assets/bloco_colisao.png.import",
           "size": 1063,
-          "sha256": "c266e1f38b09648aacc1b87fcb3751cc01b6adc99d5ea769992e8865185bdd48"
+          "sha256": "16481122999bb380a8d0763eda0049171c29ad38e58c5d0b7efe782f4687e790"
         },
         {
           "path": "modules/assets/botao_iniciar.png",
@@ -210,19 +210,19 @@
           "path": "modules/assets/botao_iniciar.png.import",
           "target": "Jogo/modules/assets/botao_iniciar.png.import",
           "size": 1063,
-          "sha256": "b53b4470a1dab0a90a5a6a3b58a97626a2f8d31b75c8ce53ee6cd528c73dcae7"
+          "sha256": "30fbd8aa9a8b8c6dc11bf4fff0301dd49e86820b9403f15fc531e870e4490f07"
         },
         {
           "path": "modules/assets/mapa.png",
           "target": "Jogo/modules/assets/mapa.png",
           "size": 4295,
-          "sha256": "64e2d4949e826452e70de17ab7c634609c39e584616b4c529656d07f139b59ed"
+          "sha256": "6ff254fe820a11ceba752f14a19ce3a958bc5fc6ec1a45cb3d58397dcddd0d04"
         },
         {
           "path": "modules/assets/mapa.png.import",
           "target": "Jogo/modules/assets/mapa.png.import",
           "size": 1036,
-          "sha256": "64ea4fa1423dd0d7801482073d2e054a99246a6c31f2f5e8b5820aaaf0ffbea0"
+          "sha256": "3108a1aa7cf4b52cb386e06437b3afc23f9c52d18c22297921bcf190dea82996"
         },
         {
           "path": "modules/assets/personagem.png",
@@ -233,29 +233,29 @@
         {
           "path": "modules/assets/personagem.png.import",
           "target": "Jogo/modules/assets/personagem.png.import",
-          "size": 1054,
-          "sha256": "fdad867a1231212e318675c6c4a264aaa7666c6ab51ed9e92f4c58fa43c4bb0b"
+          "size": 1053,
+          "sha256": "793dbe7e7a65d713f1826f424a0ebb2ab03bb4049794b47de7636e823eb3e108"
         },
         {
           "path": "modules/assets/tela_launcher.png",
           "target": "Jogo/modules/assets/tela_launcher.png",
           "size": 3096,
-          "sha256": "49782cbfbaeb5306cfb919a1961711d6621bdeed1eb85b3307932031436d50cc"
+          "sha256": "61c09301ad8c8037af963fcfa9f3b267fec82f8c4117d8a8788a6527d6cfe804"
         },
         {
           "path": "modules/assets/tela_launcher.png.import",
           "target": "Jogo/modules/assets/tela_launcher.png.import",
           "size": 1063,
-          "sha256": "4708e713bb0ff9077d9b75e34b8a911ab432358cc0fa9b699865991f952e4f23"
+          "sha256": "94b3b3860674278d16e449c6f13043b48a14412d46bf343753c5e51b010229ac"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.3-Assets-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.4-Assets-Windows-x64.zip"
     },
     {
       "id": "scripts",
-      "file": "Destiny-Bond-Proto-1.5.3-Scripts-Windows-x64.zip",
-      "size": 2723,
-      "sha256": "4f06bbe16d93cb6b7971ebbf233083665f319204c383459557e143bf6d365806",
+      "file": "Destiny-Bond-Proto-1.5.4-Scripts-Windows-x64.zip",
+      "size": 2722,
+      "sha256": "7e30e0ab410da3c860c1777e6441b0f74b1b68f408c06d0c4c8bd27f521ae8b2",
       "files": [
         {
           "path": "modules/scripts/game.gd",
@@ -267,7 +267,7 @@
           "path": "modules/scripts/game.gd.uid",
           "target": "Jogo/modules/scripts/game.gd.uid",
           "size": 20,
-          "sha256": "cb9ac0948685aea1b736bd188f3bb015660379a828820a9d70d87de8df07a5d2"
+          "sha256": "40de9a7870cbb19f5a98fee7b45679dcf2299859ea6fce4ea466ad12b4ee95a8"
         },
         {
           "path": "modules/scripts/player.gd",
@@ -278,17 +278,17 @@
         {
           "path": "modules/scripts/player.gd.uid",
           "target": "Jogo/modules/scripts/player.gd.uid",
-          "size": 20,
-          "sha256": "089640c7763f2078958b7d7ffadde18235961dca2a57b7e1add32ea3547e2a4e"
+          "size": 19,
+          "sha256": "d902c1e261f9863d64888becf14c7fab1228cafe4138e5b5b07ad42a7ddf759d"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.3-Scripts-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.4-Scripts-Windows-x64.zip"
     },
     {
       "id": "scenes",
-      "file": "Destiny-Bond-Proto-1.5.3-Scenes-Windows-x64.zip",
+      "file": "Destiny-Bond-Proto-1.5.4-Scenes-Windows-x64.zip",
       "size": 235,
-      "sha256": "d0cbc179aadd89aa8269f890fbf4e803f64a5c0f2bfeb6e9cd369318ef7ee760",
+      "sha256": "8a27ff0cb75b892ac80c4f18d3d45307a41603141a11b85e8f10430ec6a218e3",
       "files": [
         {
           "path": "modules/scenes/Game.scene.json",
@@ -297,21 +297,21 @@
           "sha256": "6720d1a7c27e1ca237bb0f861b6ff404dbfe87bb5dd7bfde94005dd3a0d6bd6b"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.3-Scenes-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.5.4-Scenes-Windows-x64.zip"
     }
   ],
   "files": [
     {
-      "path": "Destiny_Bond_Proto_1.5.3.exe",
-      "target": "Jogo/Destiny_Bond_Proto_1.5.3.exe",
+      "path": "Destiny_Bond_Proto_1.5.4.exe",
+      "target": "Jogo/Destiny_Bond_Proto_1.5.4.exe",
       "size": 104403968,
-      "sha256": "cbeb3a783869d265c66733a3e6caa4a195bc071e56b69d6737cdd8d98e3307d6"
+      "sha256": "c9ec50d511e1add8710d79e43d0dcb96bf1d31de621148e382dec3cc7036e212"
     },
     {
-      "path": "Destiny_Bond_Proto_1.5.3.pck",
-      "target": "Jogo/Destiny_Bond_Proto_1.5.3.pck",
+      "path": "Destiny_Bond_Proto_1.5.4.pck",
+      "target": "Jogo/Destiny_Bond_Proto_1.5.4.pck",
       "size": 5840,
-      "sha256": "f48b8a584d139f80560e5ada97f8d3e70a76a474861ca545ec8a2016fc9e77b7"
+      "sha256": "b7a801d1b2162f3c5dbcce8d58fddb4d6ad9086370d53838185e72d041a13d5b"
     },
     {
       "path": "modules/SCENES_FORMAT.txt",
@@ -329,19 +329,19 @@
       "path": "modules/assets/VCR_OSD_MONO_1.001.ttf.import",
       "target": "Jogo/modules/assets/VCR_OSD_MONO_1.001.ttf.import",
       "size": 794,
-      "sha256": "a25d760bad38ed9544287bed7d4b7b851e9a388d12bd3f8679b77272d64f07ef"
+      "sha256": "336e2a4a0fc01dd9d717d3f48131d2f3589958737225be51adb1fb520fcc953d"
     },
     {
       "path": "modules/assets/bloco_colisao.png",
       "target": "Jogo/modules/assets/bloco_colisao.png",
       "size": 5144,
-      "sha256": "d53591b1631bec1b38c0757134019e1350714c2bfee36363f93cf75f45ad5e6b"
+      "sha256": "4255b6b55c686735f0a9b31e551e9964ccd82426c718fe7644e543d65e726ca4"
     },
     {
       "path": "modules/assets/bloco_colisao.png.import",
       "target": "Jogo/modules/assets/bloco_colisao.png.import",
       "size": 1063,
-      "sha256": "c266e1f38b09648aacc1b87fcb3751cc01b6adc99d5ea769992e8865185bdd48"
+      "sha256": "16481122999bb380a8d0763eda0049171c29ad38e58c5d0b7efe782f4687e790"
     },
     {
       "path": "modules/assets/botao_iniciar.png",
@@ -353,19 +353,19 @@
       "path": "modules/assets/botao_iniciar.png.import",
       "target": "Jogo/modules/assets/botao_iniciar.png.import",
       "size": 1063,
-      "sha256": "b53b4470a1dab0a90a5a6a3b58a97626a2f8d31b75c8ce53ee6cd528c73dcae7"
+      "sha256": "30fbd8aa9a8b8c6dc11bf4fff0301dd49e86820b9403f15fc531e870e4490f07"
     },
     {
       "path": "modules/assets/mapa.png",
       "target": "Jogo/modules/assets/mapa.png",
       "size": 4295,
-      "sha256": "64e2d4949e826452e70de17ab7c634609c39e584616b4c529656d07f139b59ed"
+      "sha256": "6ff254fe820a11ceba752f14a19ce3a958bc5fc6ec1a45cb3d58397dcddd0d04"
     },
     {
       "path": "modules/assets/mapa.png.import",
       "target": "Jogo/modules/assets/mapa.png.import",
       "size": 1036,
-      "sha256": "64ea4fa1423dd0d7801482073d2e054a99246a6c31f2f5e8b5820aaaf0ffbea0"
+      "sha256": "3108a1aa7cf4b52cb386e06437b3afc23f9c52d18c22297921bcf190dea82996"
     },
     {
       "path": "modules/assets/personagem.png",
@@ -376,20 +376,20 @@
     {
       "path": "modules/assets/personagem.png.import",
       "target": "Jogo/modules/assets/personagem.png.import",
-      "size": 1054,
-      "sha256": "fdad867a1231212e318675c6c4a264aaa7666c6ab51ed9e92f4c58fa43c4bb0b"
+      "size": 1053,
+      "sha256": "793dbe7e7a65d713f1826f424a0ebb2ab03bb4049794b47de7636e823eb3e108"
     },
     {
       "path": "modules/assets/tela_launcher.png",
       "target": "Jogo/modules/assets/tela_launcher.png",
       "size": 3096,
-      "sha256": "49782cbfbaeb5306cfb919a1961711d6621bdeed1eb85b3307932031436d50cc"
+      "sha256": "61c09301ad8c8037af963fcfa9f3b267fec82f8c4117d8a8788a6527d6cfe804"
     },
     {
       "path": "modules/assets/tela_launcher.png.import",
       "target": "Jogo/modules/assets/tela_launcher.png.import",
       "size": 1063,
-      "sha256": "4708e713bb0ff9077d9b75e34b8a911ab432358cc0fa9b699865991f952e4f23"
+      "sha256": "94b3b3860674278d16e449c6f13043b48a14412d46bf343753c5e51b010229ac"
     },
     {
       "path": "modules/scenes/Game.scene.json",
@@ -407,7 +407,7 @@
       "path": "modules/scripts/game.gd.uid",
       "target": "Jogo/modules/scripts/game.gd.uid",
       "size": 20,
-      "sha256": "cb9ac0948685aea1b736bd188f3bb015660379a828820a9d70d87de8df07a5d2"
+      "sha256": "40de9a7870cbb19f5a98fee7b45679dcf2299859ea6fce4ea466ad12b4ee95a8"
     },
     {
       "path": "modules/scripts/player.gd",
@@ -418,14 +418,14 @@
     {
       "path": "modules/scripts/player.gd.uid",
       "target": "Jogo/modules/scripts/player.gd.uid",
-      "size": 20,
-      "sha256": "089640c7763f2078958b7d7ffadde18235961dca2a57b7e1add32ea3547e2a4e"
+      "size": 19,
+      "sha256": "d902c1e261f9863d64888becf14c7fab1228cafe4138e5b5b07ad42a7ddf759d"
     },
     {
       "path": "versao.txt",
       "target": "Jogo/versao.txt",
       "size": 6,
-      "sha256": "c03e3824001f39b9518249b8d6522422fc4de7227e12a568c0164662b03b7758"
+      "sha256": "879a67a197446479e783c8e22a58681fed324f09eac1ce808f6a5a4c5e1894ad"
     }
   ]
 }
