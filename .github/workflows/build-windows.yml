@@ -304,7 +304,7 @@ jobs:
           with zipfile.ZipFile(launcher_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
               archive.write(launcher_exe, arcname='MeuJogoLauncher.exe')
           launcher_bytes = launcher_zip.read_bytes()
-          launcher_package = {'file': launcher_zip_name, 'size': len(launcher_bytes), 'sha256': hashlib.sha256(launcher_bytes).hexdigest()}
+          launcher_package = {'file': launcher_zip_name, 'size': len(launcher_bytes), 'sha256': hashlib.sha256(launcher_bytes).hexdigest(), 'files': [launcher_entry]}
           if len(launcher_bytes) > MAX_PART:
               parts = []
               for index, offset in enumerate(range(0, len(launcher_bytes), MAX_PART), start=1):
