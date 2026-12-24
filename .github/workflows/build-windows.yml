@@ -212,7 +212,7 @@ jobs:
           rm -rf -- atualizacao
           mkdir -p atualizacao/pacotes
       - name: Assemble complete game and launcher ZIP packages
-        if: \${{ env.SKIP_BUILD != 'true' }}
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           cp versao.txt dist/package/versao.txt
@@ -315,7 +315,7 @@ jobs:
           print(f'Manifestos preparados com {len(game_files)} arquivos do jogo e 1 executável do launcher.')
           PY
       - name: Validate ZIP packages, manifests and SHA-256 checksums
-        if: \${{ env.SKIP_BUILD != 'true' }}
+        if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
