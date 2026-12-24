@@ -1,7 +1,0 @@
-{
-  "format": 1,
-  "name": "Game",
-  "type": "Node2D",
-  "script": "scripts/game.gd",
-  "children": []
-}

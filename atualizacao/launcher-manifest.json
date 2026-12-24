@@ -1,11 +1,17 @@
 {
   "product": "Destiny Bond Launcher",
-  "version": "1.1.1",
+  "version": "1.2.1",
+  "package": {
+    "file": "Destiny-Bond-Launcher-1.2.1-Windows-x64.zip",
+    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Launcher-1.2.1-Windows-x64.zip",
+    "size": 37732184,
+    "sha256": "9617e56d302a38eb373c428332fd805b05c777dca61c64c258d8ff4c78be1d53"
+  },
   "files": [
     {
       "path": "MeuJogoLauncher.exe",
-      "size": 104856424,
-      "sha256": "c2096384df4e9248ae7f7f76f44e1864bf8e78e66203bcc1c304c2f3b542efcb"
+      "size": 104864344,
+      "sha256": "ae584c485b1ec53c0700756f9fbd34035e2aa451dbe83a783d63a181e5fca6ce"
     }
   ]
 }
