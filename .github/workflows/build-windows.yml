@@ -122,7 +122,9 @@ jobs:
           test "$VERSION" = "$GAME_VERSION"
           test "$VERSION" = "$LAUNCHER_VERSION"
           GAME_EXE="Destiny_Bond_Proto_${VERSION}.exe"
-          grep -Fq 'GAME_EXE_RELATIVE_PATH := "Jogo/Destiny_Bond_Proto_' Launcher/scripts/launcher.gd
+          grep -Fqx "config/name=\"Destiny Bond Proto $VERSION\"" Launcher/Jogo/project.godot
+          grep -Fqx "config/name=\"Destiny Bond Launcher Proto $VERSION\"" Launcher/project.godot
+          grep -Fqx "var GAME_EXE_RELATIVE_PATH := \"Jogo/Destiny_Bond_Proto_${VERSION}.exe\"" Launcher/scripts/launcher.gd
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "GAME_EXE=$GAME_EXE" >> "$GITHUB_ENV"
           echo "Versão validada: Proto $VERSION"
