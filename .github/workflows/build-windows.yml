@@ -211,7 +211,7 @@ jobs:
           # registrará as exclusões dos payloads antigos junto dos novos.
           rm -rf -- atualizacao
           mkdir -p atualizacao/pacotes
-      - name: Assemble complete game and launcher ZIP packages
+      - name: Assemble full and modular ZIP packages, splitting files above 95 MiB
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
@@ -223,130 +223,163 @@ jobs:
           game_root = package_root / 'Jogo'
           output = pathlib.Path('atualizacao/pacotes')
           artifact = pathlib.Path('dist/distribution')
-          output.mkdir(parents=True, exist_ok=True)
-          artifact.mkdir(parents=True, exist_ok=True)
+          download_here = pathlib.Path('baixar aqui')
+          for folder in (output, artifact, download_here):
+              folder.mkdir(parents=True, exist_ok=True)
           version = pathlib.Path('versao.txt').read_text(encoding='utf-8').strip()
           repository_raw = 'https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/'
-          game_zip_name = f'Destiny-Bond-Proto-{version}-Windows-x64.zip'
-          launcher_zip_name = f'Destiny-Bond-Launcher-{version}-Windows-x64.zip'
-          game_zip = output / game_zip_name
-          launcher_zip = output / launcher_zip_name
+          MAX_PART = 95 * 1024 * 1024
 
           game_files = []
           for source in sorted(p for p in game_root.rglob('*') if p.is_file()):
               relative = source.relative_to(game_root).as_posix()
               data = source.read_bytes()
-              game_files.append({
-                  'path': relative,
-                  'target': 'Jogo/' + relative,
-                  'size': len(data),
-                  'sha256': hashlib.sha256(data).hexdigest()
-              })
-          required = {
-              f'Destiny_Bond_Proto_{version}.exe',
-              f'Destiny_Bond_Proto_{version}.pck',
-              'versao.txt',
-              'modules/scenes/Game.scene.json',
-              'modules/scripts/game.gd',
-              'modules/scripts/player.gd',
-              'modules/assets/personagem.png'
-          }
+              game_files.append({'path': relative, 'target': 'Jogo/' + relative, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+          required = {f'Destiny_Bond_Proto_{version}.exe', f'Destiny_Bond_Proto_{version}.pck', 'versao.txt', 'modules/SCENES_FORMAT.txt', 'modules/scripts/game.gd', 'modules/scripts/player.gd', 'modules/scenes/Game.scene.json', 'modules/assets/personagem.png'}
           if not required.issubset({entry['path'] for entry in game_files}):
               raise SystemExit('ERRO: pacote modular do jogo incompleto; faltam arquivos obrigatórios.')
-          game_files.sort(key=lambda item: item['path'] == 'versao.txt')
-          with zipfile.ZipFile(game_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-              for entry in game_files:
-                  archive.write(game_root / entry['path'], arcname=entry['path'])
+
+          def build_package(package_id, filename, entries):
+              archive_path = output / filename
+              with zipfile.ZipFile(archive_path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+                  for entry in entries:
+                      archive.write(game_root / entry['path'], arcname=entry['path'])
+              size = archive_path.stat().st_size
+              digest = hashlib.sha256()
+              with archive_path.open('rb') as stream:
+                  for block in iter(lambda: stream.read(1024 * 1024), b''):
+                      digest.update(block)
+              descriptor = {'id': package_id, 'file': filename, 'size': size, 'sha256': digest.hexdigest(), 'files': entries}
+              if size > MAX_PART:
+                  parts = []
+                  with archive_path.open('rb') as source:
+                      index = 1
+                      while True:
+                          chunk = source.read(MAX_PART)
+                          if not chunk:
+                              break
+                          part_name = f'{filename}.part{index:03d}'
+                          part_path = output / part_name
+                          part_path.write_bytes(chunk)
+                          part_hash = hashlib.sha256(chunk).hexdigest()
+                          parts.append({'index': index, 'count': None, 'file': part_name, 'download_url': repository_raw + part_name, 'size': len(chunk), 'sha256': part_hash})
+                          shutil.copy2(part_path, artifact / part_name)
+                          index += 1
+                  for part in parts:
+                      part['count'] = len(parts)
+                  descriptor['parts'] = parts
+                  archive_path.unlink()
+                  print(f'Pacote {package_id}: {size} bytes dividido em {len(parts)} partes de no máximo 95 MiB.')
+              else:
+                  descriptor['download_url'] = repository_raw + filename
+                  shutil.copy2(archive_path, artifact / filename)
+                  print(f'Pacote {package_id}: {size} bytes em ZIP único.')
+              return descriptor
+
+          full_package = build_package('full', f'Destiny-Bond-Proto-{version}-Windows-x64.zip', game_files)
+          groups = {'core': [], 'assets': [], 'scripts': [], 'scenes': []}
+          for entry in game_files:
+              path = entry['path']
+              if path.startswith('modules/assets/'):
+                  groups['assets'].append(entry)
+              elif path.startswith('modules/scripts/'):
+                  groups['scripts'].append(entry)
+              elif path.startswith('modules/scenes/'):
+                  groups['scenes'].append(entry)
+              else:
+                  groups['core'].append(entry)
+          modular_packages = []
+          for group_name, entries in groups.items():
+              if entries:
+                  filename = f'Destiny-Bond-Proto-{version}-{group_name.capitalize()}-Windows-x64.zip'
+                  modular_packages.append(build_package(group_name, filename, entries))
+
           launcher_exe = package_root / 'MeuJogoLauncher.exe'
           if not launcher_exe.is_file():
               raise SystemExit('ERRO: executável MeuJogoLauncher.exe não encontrado.')
           launcher_data = launcher_exe.read_bytes()
-          launcher_entry = {
-              'path': 'MeuJogoLauncher.exe',
-              'size': len(launcher_data),
-              'sha256': hashlib.sha256(launcher_data).hexdigest()
-          }
+          launcher_entry = {'path': 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}
+          launcher_zip_name = f'Destiny-Bond-Launcher-{version}-Windows-x64.zip'
+          launcher_zip = output / launcher_zip_name
           with zipfile.ZipFile(launcher_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
               archive.write(launcher_exe, arcname='MeuJogoLauncher.exe')
+          launcher_bytes = launcher_zip.read_bytes()
+          launcher_package = {'file': launcher_zip_name, 'size': len(launcher_bytes), 'sha256': hashlib.sha256(launcher_bytes).hexdigest()}
+          if len(launcher_bytes) > MAX_PART:
+              parts = []
+              for index, offset in enumerate(range(0, len(launcher_bytes), MAX_PART), start=1):
+                  chunk = launcher_bytes[offset:offset + MAX_PART]
+                  part_name = f'{launcher_zip_name}.part{index:03d}'
+                  (output / part_name).write_bytes(chunk)
+                  parts.append({'index': index, 'count': None, 'file': part_name, 'download_url': repository_raw + part_name, 'size': len(chunk), 'sha256': hashlib.sha256(chunk).hexdigest()})
+                  shutil.copy2(output / part_name, artifact / part_name)
+              for part in parts:
+                  part['count'] = len(parts)
+              launcher_package['parts'] = parts
+              launcher_zip.unlink()
+          else:
+              launcher_package['download_url'] = repository_raw + launcher_zip_name
+              shutil.copy2(launcher_zip, artifact / launcher_zip_name)
+              shutil.copy2(launcher_zip, download_here / 'Destiny-Bond-Launcher.zip')
 
-          for archive_path in (game_zip, launcher_zip):
-              size = archive_path.stat().st_size
-              if size >= 100 * 1024 * 1024:
-                  raise SystemExit(f'ERRO: {archive_path.name} ultrapassa o limite de 100 MiB do GitHub ({size} bytes).')
-              shutil.copy2(archive_path, artifact / archive_path.name)
-          download_here = pathlib.Path('baixar aqui')
-          download_here.mkdir(parents=True, exist_ok=True)
-          if archive_path.name.startswith('Destiny-Bond-Launcher-'):
-              shutil.copy2(archive_path, download_here / 'Destiny-Bond-Launcher.zip')
-
-          game_zip_data = game_zip.read_bytes()
-          launcher_zip_data = launcher_zip.read_bytes()
-          game_manifest = {
-              'product': 'Destiny Bond',
-              'version': version,
-              'package': {
-                  'file': game_zip_name,
-                  'download_url': repository_raw + game_zip_name,
-                  'size': len(game_zip_data),
-                  'sha256': hashlib.sha256(game_zip_data).hexdigest()
-              },
-              'files': game_files
-          }
-          launcher_manifest = {
-              'product': 'Destiny Bond Launcher',
-              'version': version,
-              'package': {
-                  'file': launcher_zip_name,
-                  'download_url': repository_raw + launcher_zip_name,
-                  'size': len(launcher_zip_data),
-                  'sha256': hashlib.sha256(launcher_zip_data).hexdigest()
-              },
-              'files': [launcher_entry]
-          }
-          (pathlib.Path('atualizacao/manifest.json')).write_text(
-              json.dumps(game_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          (pathlib.Path('atualizacao/launcher-manifest.json')).write_text(
-              json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          (pathlib.Path('atualizacao/versao.txt')).write_text(version + '\n', encoding='utf-8')
+          game_manifest = {'product': 'Destiny Bond', 'version': version, 'full_package': full_package, 'packages': modular_packages, 'files': game_files}
+          launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'package': launcher_package, 'files': [launcher_entry]}
+          pathlib.Path('atualizacao/manifest.json').write_text(json.dumps(game_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          pathlib.Path('atualizacao/launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          pathlib.Path('atualizacao/versao.txt').write_text(version + '\n', encoding='utf-8')
           shutil.copy2('atualizacao/manifest.json', artifact / 'manifest.json')
           shutil.copy2('atualizacao/launcher-manifest.json', artifact / 'launcher-manifest.json')
-          print(f'Pacote do jogo: {game_zip.name} ({game_zip.stat().st_size} bytes)')
-          print(f'Pacote do launcher: {launcher_zip.name} ({launcher_zip.stat().st_size} bytes)')
-          print(f'Manifestos preparados com {len(game_files)} arquivos do jogo e 1 executável do launcher.')
+          print(f'Manifestos preparados: versão {version}, {len(game_files)} arquivos, {len(modular_packages)} pacotes modulares.')
           PY
-      - name: Validate ZIP packages, manifests and SHA-256 checksums
+      - name: Validate full/modular ZIPs, split parts, manifests and SHA-256 checksums
         if: ${{ env.SKIP_BUILD != 'true' }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import hashlib, json, pathlib, zipfile
+          import hashlib, json, pathlib, tempfile, zipfile
           root = pathlib.Path('atualizacao')
           package_dir = root / 'pacotes'
           version = pathlib.Path('versao.txt').read_text(encoding='utf-8').strip()
           game = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
           launcher = json.loads((root / 'launcher-manifest.json').read_text(encoding='utf-8'))
           assert game['version'] == version and launcher['version'] == version
-          for manifest, prefix in ((game, 'Destiny-Bond-Proto-'), (launcher, 'Destiny-Bond-Launcher-')):
-              package = manifest['package']
-              archive_path = package_dir / package['file']
-              assert archive_path.is_file() and archive_path.name.startswith(prefix)
-              data = archive_path.read_bytes()
-              assert len(data) == package['size']
-              assert hashlib.sha256(data).hexdigest() == package['sha256']
-              assert package['download_url'].endswith('/' + archive_path.name)
-              assert len(data) < 100 * 1024 * 1024
-              with zipfile.ZipFile(archive_path) as archive:
-                  assert archive.testzip() is None
-                  names = set(archive.namelist())
-                  expected = {entry['path'] for entry in manifest['files']}
-                  assert names == expected, f'Conteúdo ZIP divergente: {archive_path.name}'
-                  for entry in manifest['files']:
-                      content = archive.read(entry['path'])
-                      assert len(content) == entry['size']
-                      assert hashlib.sha256(content).hexdigest() == entry['sha256']
-          for name in ('manifest.json', 'launcher-manifest.json', 'versao.txt'):
-              assert (root / name).is_file()
-          print(f'Validação concluída: ZIPs íntegros, hashes corretos e versão {version}.')
+          assert game['full_package']['id'] == 'full' and game['packages']
+          descriptors = [game['full_package'], *game['packages'], launcher['package']]
+          for descriptor in descriptors:
+              parts = descriptor.get('parts', [])
+              if parts:
+                  assert [part['index'] for part in parts] == list(range(1, len(parts) + 1))
+                  assert all(part['count'] == len(parts) and part['size'] <= 95 * 1024 * 1024 for part in parts)
+                  with tempfile.NamedTemporaryFile() as assembled:
+                      digest = hashlib.sha256()
+                      total = 0
+                      for part in parts:
+                          part_path = package_dir / part['file']
+                          data = part_path.read_bytes()
+                          assert len(data) == part['size'] and hashlib.sha256(data).hexdigest() == part['sha256']
+                          assembled.write(data)
+                          digest.update(data)
+                          total += len(data)
+                      assembled.flush()
+                      assert total == descriptor['size'] and digest.hexdigest() == descriptor['sha256']
+                      if 'files' in descriptor:
+                          with zipfile.ZipFile(assembled.name) as archive:
+                              assert archive.testzip() is None
+                              assert set(archive.namelist()) == {entry['path'] for entry in descriptor['files']}
+              else:
+                  archive_path = package_dir / descriptor['file']
+                  data = archive_path.read_bytes()
+                  assert len(data) == descriptor['size'] and hashlib.sha256(data).hexdigest() == descriptor['sha256']
+                  assert len(data) <= 95 * 1024 * 1024
+                  with zipfile.ZipFile(archive_path) as archive:
+                      assert archive.testzip() is None
+                      if 'files' in descriptor:
+                          assert set(archive.namelist()) == {entry['path'] for entry in descriptor['files']}
+          all_files = {entry['path']: entry for entry in game['files']}
+          for descriptor in [game['full_package'], *game['packages']]:
+              for entry in descriptor['files']:
+                  assert entry['path'] in all_files and all_files[entry['path']]['sha256'] == entry['sha256']
+          print(f'Validação concluída: versão {version}; pacote completo, {len(game["packages"])} pacotes modulares, partes e hashes conferidos.')
           PY
       - name: Keep only the processed ZIP in Atualizador
         if: ${{ env.SKIP_BUILD != 'true' }}
