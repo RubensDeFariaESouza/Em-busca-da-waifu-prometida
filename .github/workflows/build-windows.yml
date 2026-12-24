@@ -242,17 +242,17 @@ jobs:
               raise SystemExit('Payload modular incompleto: faltam arquivos obrigatórios.')
           game_files.sort(key=lambda item: item['path'] == 'versao.txt')
           manifest = {'product': 'Destiny Bond', 'version': version, 'release_tag': tag, 'files': game_files}
-          manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + '\\n'
+          manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + '\n'
           (assets / 'manifest.json').write_text(manifest_text, encoding='utf-8')
           (legacy / 'manifest.json').write_text(manifest_text, encoding='utf-8')
-          (legacy / 'versao.txt').write_text(version + '\\n', encoding='utf-8')
+          (legacy / 'versao.txt').write_text(version + '\n', encoding='utf-8')
           launcher = package / 'MeuJogoLauncher.exe'
           if not launcher.is_file():
               raise SystemExit('Executável MeuJogoLauncher.exe não encontrado.')
           launcher_data = launcher.read_bytes()
           shutil.copy2(launcher, assets / 'MeuJogoLauncher.exe')
           launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'release_tag': tag, 'files': [{'path': 'MeuJogoLauncher.exe', 'asset': 'MeuJogoLauncher.exe', 'download_url': base + 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}]}
-          launcher_text = json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\\n'
+          launcher_text = json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n'
           (assets / 'launcher-manifest.json').write_text(launcher_text, encoding='utf-8')
           (legacy / 'launcher-manifest.json').write_text(launcher_text, encoding='utf-8')
           print(f'Release {tag}: {len(game_files)} arquivos do jogo + launcher + 2 manifestos.')
@@ -317,7 +317,7 @@ jobs:
             LATEST_TAG="$(gh api --paginate repos/$GITHUB_REPOSITORY/releases --jq '.[].tag_name' 2>/dev/null | grep -E '^v[0-9]+[.][0-9]+[.][0-9]+$' | sort -V | tail -n 1 || true)"
             LATEST_VERSION="${LATEST_TAG#v}"
             if [ -n "$LATEST_VERSION" ]; then
-              NEWEST="$(printf '%s\\n%s\\n' "$LATEST_VERSION" "$VERSION" | sort -V | tail -n 1)"
+              NEWEST="$(printf '%s\n%s\n' "$LATEST_VERSION" "$VERSION" | sort -V | tail -n 1)"
               if [ "$NEWEST" != "$VERSION" ]; then
                 echo "::error::A versão $VERSION é anterior à última Release ($LATEST_TAG). Publicação interrompida para impedir regressão."
                 exit 1
