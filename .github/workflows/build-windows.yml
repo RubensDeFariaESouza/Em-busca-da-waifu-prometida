@@ -206,9 +206,9 @@ jobs:
           set -euo pipefail
           GODOT="$HOME/godot/Godot_v4.8-stable_linux.x86_64"
           "$GODOT" --headless --editor --path "$GITHUB_WORKSPACE/Launcher" --quit
-          "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/MeuJogoLauncher.exe"
-          test -s dist/package/MeuJogoLauncher.exe
-          LAUNCHER_BYTES="$(stat -c '%s' dist/package/MeuJogoLauncher.exe)"
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/Launcher" --export-release 'Windows Desktop' "$GITHUB_WORKSPACE/dist/package/Destiny_Bond_Launcher.exe"
+          test -s dist/package/Destiny_Bond_Launcher.exe
+          LAUNCHER_BYTES="$(stat -c '%s' dist/package/Destiny_Bond_Launcher.exe)"
           echo "Launcher exportado: $LAUNCHER_BYTES bytes. O executável será empacotado em ZIP antes da distribuição."
       - name: Remove previous update payload before publishing new files
         if: ${{ env.SKIP_BUILD != 'true' }}
@@ -301,15 +301,15 @@ jobs:
                   filename = f'Destiny-Bond-Proto-{version}-{group_name.capitalize()}-Windows-x64.zip'
                   modular_packages.append(build_package(group_name, filename, entries))
 
-          launcher_exe = package_root / 'MeuJogoLauncher.exe'
+          launcher_exe = package_root / 'Destiny_Bond_Launcher.exe'
           if not launcher_exe.is_file():
-              raise SystemExit('ERRO: executável MeuJogoLauncher.exe não encontrado.')
+              raise SystemExit('ERRO: executável Destiny_Bond_Launcher.exe não encontrado.')
           launcher_data = launcher_exe.read_bytes()
-          launcher_entry = {'path': 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}
+          launcher_entry = {'path': 'Destiny_Bond_Launcher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}
           launcher_zip_name = f'Destiny-Bond-Launcher-{version}-Windows-x64.zip'
           launcher_zip = output / launcher_zip_name
           with zipfile.ZipFile(launcher_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-              archive.write(launcher_exe, arcname='MeuJogoLauncher.exe')
+              archive.write(launcher_exe, arcname='Destiny_Bond_Launcher.exe')
           launcher_bytes = launcher_zip.read_bytes()
           launcher_package = {'file': launcher_zip_name, 'size': len(launcher_bytes), 'sha256': hashlib.sha256(launcher_bytes).hexdigest(), 'files': [launcher_entry]}
           if len(launcher_bytes) > MAX_PART:
