@@ -160,8 +160,13 @@ jobs:
               mv "$temp" "$file"
             fi
           done < <(find Launcher -type f -iname '*.png' -print0)
-          FONT="$(find Launcher -type f -iname 'VCR_OSD_MONO_1.001.ttf' -print -quit)"
-          test -n "$FONT"
+          # O projeto usa exclusivamente a fonte Pixelify; não exigir mais a antiga VCR Mono.
+          FONT="$(find Launcher -type f \( -iname '*pixelify*.ttf' -o -iname '*pixelify*.otf' \) -print -quit)"
+          if [[ -z "$FONT" ]]; then
+            echo "::error::Fonte Pixelify não encontrada dentro de Launcher/."
+            find Launcher -type f \( -iname '*.ttf' -o -iname '*.otf' \) -print
+            exit 1
+          fi
           fc-scan "$FONT" >/dev/null
       - name: Prepare Windows export presets
         if: ${{ env.SKIP_BUILD != 'true' }}
