@@ -1,24 +1,24 @@
 {
   "product": "Destiny Bond Launcher",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "package": {
-    "file": "Destiny-Bond-Launcher-1.6.1-Windows-x64.zip",
-    "size": 38003254,
-    "sha256": "d164fba7cba0b70bcde3a1df8b776d9852c4da75874d0ad00be4c45d5e355970",
+    "file": "Destiny-Bond-Launcher-1.6.2-Windows-x64.zip",
+    "size": 37969514,
+    "sha256": "3860fb56164e838c94142c548e4a6689db53ea85759e5fd82679553d1ba0468b",
     "files": [
       {
         "path": "MeuJogoLauncher.exe",
-        "size": 105135264,
-        "sha256": "5337a1c15a56a8ad25320fb8a2070b1b4c40239861dda587a452b7121e2ce660"
+        "size": 105101472,
+        "sha256": "9e0a4b3c129e3068562dcb6024fcf64089c1969d012b026d1ac257ee4405c8ec"
       }
     ],
-    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Launcher-1.6.1-Windows-x64.zip"
+    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Launcher-1.6.2-Windows-x64.zip"
   },
   "files": [
     {
       "path": "MeuJogoLauncher.exe",
-      "size": 105135264,
-      "sha256": "5337a1c15a56a8ad25320fb8a2070b1b4c40239861dda587a452b7121e2ce660"
+      "size": 105101472,
+      "sha256": "9e0a4b3c129e3068562dcb6024fcf64089c1969d012b026d1ac257ee4405c8ec"
     }
   ]
 }
