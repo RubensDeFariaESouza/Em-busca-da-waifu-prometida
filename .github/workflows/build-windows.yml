@@ -305,13 +305,18 @@ jobs:
           if not launcher_exe.is_file():
               raise SystemExit('ERRO: executável Destiny_Bond_Launcher.exe não encontrado.')
           launcher_data = launcher_exe.read_bytes()
-          launcher_entry = {'path': 'Destiny_Bond_Launcher.exe', 'size': len(launcher_data), 'sha256': hashlib.sha256(launcher_data).hexdigest()}
+          launcher_hash = hashlib.sha256(launcher_data).hexdigest()
+          launcher_entry = {'path': 'Destiny_Bond_Launcher.exe', 'size': len(launcher_data), 'sha256': launcher_hash}
+          # Compatibilidade temporária: versões antigas procuram MeuJogoLauncher.exe.
+          # O ZIP inclui os dois nomes, com os mesmos bytes, para permitir a migração automática.
+          legacy_launcher_entry = {'path': 'MeuJogoLauncher.exe', 'size': len(launcher_data), 'sha256': launcher_hash}
           launcher_zip_name = f'Destiny-Bond-Launcher-{version}-Windows-x64.zip'
           launcher_zip = output / launcher_zip_name
           with zipfile.ZipFile(launcher_zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
               archive.write(launcher_exe, arcname='Destiny_Bond_Launcher.exe')
+              archive.write(launcher_exe, arcname='MeuJogoLauncher.exe')
           launcher_bytes = launcher_zip.read_bytes()
-          launcher_package = {'file': launcher_zip_name, 'size': len(launcher_bytes), 'sha256': hashlib.sha256(launcher_bytes).hexdigest(), 'files': [launcher_entry]}
+          launcher_package = {'file': launcher_zip_name, 'size': len(launcher_bytes), 'sha256': hashlib.sha256(launcher_bytes).hexdigest(), 'files': [launcher_entry, legacy_launcher_entry]}
           if len(launcher_bytes) > MAX_PART:
               parts = []
               for index, offset in enumerate(range(0, len(launcher_bytes), MAX_PART), start=1):
@@ -330,7 +335,7 @@ jobs:
               shutil.copy2(launcher_zip, download_here / 'Destiny-Bond-Launcher.zip')
 
           game_manifest = {'product': 'Destiny Bond', 'version': version, 'full_package': full_package, 'packages': modular_packages, 'files': game_files}
-          launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'package': launcher_package, 'files': [launcher_entry]}
+          launcher_manifest = {'product': 'Destiny Bond Launcher', 'version': version, 'package': launcher_package, 'files': [launcher_entry, legacy_launcher_entry]}
           pathlib.Path('atualizacao/manifest.json').write_text(json.dumps(game_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           pathlib.Path('atualizacao/launcher-manifest.json').write_text(json.dumps(launcher_manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           pathlib.Path('atualizacao/versao.txt').write_text(version + '\n', encoding='utf-8')
