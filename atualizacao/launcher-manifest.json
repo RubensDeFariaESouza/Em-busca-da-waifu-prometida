@@ -1,34 +1,34 @@
 {
   "product": "Destiny Bond Launcher",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "package": {
-    "file": "Destiny-Bond-Launcher-1.7.1-Windows-x64.zip",
-    "size": 76601126,
-    "sha256": "353f71fa77ab73a43bf1117ce473154fafb4426c1082ec304aade733d8a2ba1a",
+    "file": "Destiny-Bond-Launcher-1.8.0-Windows-x64.zip",
+    "size": 76601140,
+    "sha256": "f3f2b0ab51352265bef3cdc04f851fdd59d81ebd3eb6472986d439591376d7f5",
     "files": [
       {
         "path": "Destiny_Bond_Launcher.exe",
         "size": 105435800,
-        "sha256": "bb39ec7874417952408d5bcdd3be19a53ad3bd6486dc0c56262f9c8fca932231"
+        "sha256": "94d3e196651797bd939c467b99f39f55c400ad06327bca176a3c5c024425a179"
       },
       {
         "path": "MeuJogoLauncher.exe",
         "size": 105435800,
-        "sha256": "bb39ec7874417952408d5bcdd3be19a53ad3bd6486dc0c56262f9c8fca932231"
+        "sha256": "94d3e196651797bd939c467b99f39f55c400ad06327bca176a3c5c024425a179"
       }
     ],
-    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Launcher-1.7.1-Windows-x64.zip"
+    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Launcher-1.8.0-Windows-x64.zip"
   },
   "files": [
     {
       "path": "Destiny_Bond_Launcher.exe",
       "size": 105435800,
-      "sha256": "bb39ec7874417952408d5bcdd3be19a53ad3bd6486dc0c56262f9c8fca932231"
+      "sha256": "94d3e196651797bd939c467b99f39f55c400ad06327bca176a3c5c024425a179"
     },
     {
       "path": "MeuJogoLauncher.exe",
       "size": 105435800,
-      "sha256": "bb39ec7874417952408d5bcdd3be19a53ad3bd6486dc0c56262f9c8fca932231"
+      "sha256": "94d3e196651797bd939c467b99f39f55c400ad06327bca176a3c5c024425a179"
     }
   ]
 }
