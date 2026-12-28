@@ -1,23 +1,23 @@
 {
   "product": "Destiny Bond",
-  "version": "1.9.0",
+  "version": "1.9.2",
   "full_package": {
     "id": "full",
-    "file": "Destiny-Bond-Proto-1.9.0-Windows-x64.zip",
-    "size": 45723208,
-    "sha256": "aa8698ce19dc411ea5739914dc3aa1ea15beb80fff799fb7abb0905535fbe63d",
+    "file": "Destiny-Bond-Proto-1.9.2-Windows-x64.zip",
+    "size": 45723383,
+    "sha256": "70481eb06823fdc8c43efd4c338eecd7da586e3973305e025c46b6878a405bb8",
     "files": [
       {
-        "path": "Destiny_Bond_Proto_1.9.0.exe",
-        "target": "Jogo/Destiny_Bond_Proto_1.9.0.exe",
+        "path": "Destiny_Bond_Proto_1.9.2.exe",
+        "target": "Jogo/Destiny_Bond_Proto_1.9.2.exe",
         "size": 104490496,
-        "sha256": "23c66c97a64fe092a17cff950f21ba8addf21f6b851fbe3b7446274811b273b4"
+        "sha256": "51291f5ee90e7c736158d20018c43b361db12f9c9bafb426c4aacd3258d6a48c"
       },
       {
-        "path": "Destiny_Bond_Proto_1.9.0.pck",
-        "target": "Jogo/Destiny_Bond_Proto_1.9.0.pck",
+        "path": "Destiny_Bond_Proto_1.9.2.pck",
+        "target": "Jogo/Destiny_Bond_Proto_1.9.2.pck",
         "size": 146184,
-        "sha256": "9f67aa2edf61934e72c6bacc3728cbde7ce604e3736d5edf824de46895255346"
+        "sha256": "77abc2b1abd31cd94463f172ebc01e64d07a86f2df9478d4fb157298889c372e"
       },
       {
         "path": "modules/SCENES_FORMAT.txt",
@@ -35,19 +35,19 @@
         "path": "modules/assets/PixelifySans.ttf.import",
         "target": "Jogo/modules/assets/PixelifySans.ttf.import",
         "size": 776,
-        "sha256": "3ad375224aff3f93e6aef96c1ceabfd1d3b7356af2e43a00dc021bb4ad08a771"
+        "sha256": "e08be3e392c3258bf5480cf592f60330ecc5d16820fdab4b99a4b7f3d11cd829"
       },
       {
         "path": "modules/assets/bloco_colisao.png",
         "target": "Jogo/modules/assets/bloco_colisao.png",
         "size": 5144,
-        "sha256": "5d825377a976f001f0b14738eabf7623bb79e5dc978877c6a6e39b98b0d39471"
+        "sha256": "cce35453ea96a107d8131b49bbeb411edc53f19df331e2c147ff82b11a76e5cf"
       },
       {
         "path": "modules/assets/bloco_colisao.png.import",
         "target": "Jogo/modules/assets/bloco_colisao.png.import",
         "size": 1063,
-        "sha256": "0a018d62fc035e8dec571e390409f7427c303c05955bcbf78b78502627d323d4"
+        "sha256": "42bded07b1efb59e80e1e8580c970e0f7dd4ede973f7c096fba2a80e5aafb0ea"
       },
       {
         "path": "modules/assets/botao_iniciar.png",
@@ -59,19 +59,19 @@
         "path": "modules/assets/botao_iniciar.png.import",
         "target": "Jogo/modules/assets/botao_iniciar.png.import",
         "size": 1063,
-        "sha256": "7265ea5f88c6f80e00165e808acef0a85626543a1f32e758638abf6cd03647da"
+        "sha256": "f65f286357a866797e3f3eab36cdff5450172ca260e0ef03064e8907179e77f1"
       },
       {
         "path": "modules/assets/mapa.png",
         "target": "Jogo/modules/assets/mapa.png",
         "size": 4295,
-        "sha256": "5c7e9b8613679523b2b0c4a80f7814c5c26fda1ca416ec1881deb1a419f7b0c1"
+        "sha256": "77509318b57b5e56afe9cd0574c055041e1500fece7ae8d81738f1ce17f1532f"
       },
       {
         "path": "modules/assets/mapa.png.import",
         "target": "Jogo/modules/assets/mapa.png.import",
         "size": 1036,
-        "sha256": "24944e435d562fe763644f54644da951b6969f169e7086b05f63125e28a7182c"
+        "sha256": "bf1ddf656fa4792f5a194ebb85746d5be9d60793c51bcd35fedcd939a12d1035"
       },
       {
         "path": "modules/assets/menu/DB_logo_icon.png",
@@ -82,8 +82,8 @@
       {
         "path": "modules/assets/menu/DB_logo_icon.png.import",
         "target": "Jogo/modules/assets/menu/DB_logo_icon.png.import",
-        "size": 1065,
-        "sha256": "cfcd118be10fa3ad899d274ce13dd22b62a2a0e56957221d7ed9074dd4c80c9d"
+        "size": 1064,
+        "sha256": "423750cb579c35525a9bb4293061d71b583fc491c4b47001d5e669695fe80619"
       },
       {
         "path": "modules/assets/menu/bola_slider_icon.png",
@@ -95,7 +95,7 @@
         "path": "modules/assets/menu/bola_slider_icon.png.import",
         "target": "Jogo/modules/assets/menu/bola_slider_icon.png.import",
         "size": 1076,
-        "sha256": "54aef2770a1c7bd4db5988e1a8f623aabfae10d27a3942d9652714733d800606"
+        "sha256": "39a999ff596c3da1795407aff624d32affdf9d2a73ee141dd30a47de0b9fbd2f"
       },
       {
         "path": "modules/assets/menu/bola_slider_icon_scaled.png",
@@ -106,8 +106,8 @@
       {
         "path": "modules/assets/menu/bola_slider_icon_scaled.png.import",
         "target": "Jogo/modules/assets/menu/bola_slider_icon_scaled.png.import",
-        "size": 1098,
-        "sha256": "61b9c81aa517a9b695e83b90e76783d2f34c00908567328e172b510f52e3115c"
+        "size": 1097,
+        "sha256": "da19213e34741144f3ef3f3842edab8d860f8fdb7e4a42c8558d7b3c0a4cdf36"
       },
       {
         "path": "modules/assets/menu/botao_icon.png",
@@ -119,7 +119,7 @@
         "path": "modules/assets/menu/botao_icon.png.import",
         "target": "Jogo/modules/assets/menu/botao_icon.png.import",
         "size": 1059,
-        "sha256": "ef0e48c75c278cf6120ecf47e2ec437cb435940e90c33ec6c6080dea14d38ed0"
+        "sha256": "8bad63ec64e1e5049242043d4b7c2265cc232f0d7a8c1501e8c1bf3dd19aded4"
       },
       {
         "path": "modules/assets/menu/clicando.wav",
@@ -130,8 +130,8 @@
       {
         "path": "modules/assets/menu/clicando.wav.import",
         "target": "Jogo/modules/assets/menu/clicando.wav.import",
-        "size": 501,
-        "sha256": "dadccdbb80c266f9a5f786ac694a5548fdfbbebf6672e2c588b7336703f12ed1"
+        "size": 502,
+        "sha256": "9c4a80ae96feb36e8682465a95c2a755bb9cd4ad702a0385624ca4864bdb7287"
       },
       {
         "path": "modules/assets/menu/dimensao_d_icon.png",
@@ -142,8 +142,8 @@
       {
         "path": "modules/assets/menu/dimensao_d_icon.png.import",
         "target": "Jogo/modules/assets/menu/dimensao_d_icon.png.import",
-        "size": 1074,
-        "sha256": "a8d11adae9d3e79473f02a4e71489ed7013b6e1af3cba56e46e37875cd3df5f7"
+        "size": 1073,
+        "sha256": "4e3f62263fd4e48a341eca64eefe2cdf7f32972f1bd34b8dfe7b4cb5202b9e83"
       },
       {
         "path": "modules/assets/menu/dimensao_e_icon.png",
@@ -155,7 +155,7 @@
         "path": "modules/assets/menu/dimensao_e_icon.png.import",
         "target": "Jogo/modules/assets/menu/dimensao_e_icon.png.import",
         "size": 1074,
-        "sha256": "ab5e590f1390c5fa56145cbadb88b2b3e213120294280ecbc8b11acde827919f"
+        "sha256": "c76d35dd6de745f4d5d948ca3793d1fb6ae8dce4436b5de2af1e18b5c0a5b8a5"
       },
       {
         "path": "modules/assets/menu/espaco_icon.png",
@@ -167,7 +167,7 @@
         "path": "modules/assets/menu/espaco_icon.png.import",
         "target": "Jogo/modules/assets/menu/espaco_icon.png.import",
         "size": 1062,
-        "sha256": "d0059edad293b45ef5b8d19292dff031e3a49e32385120c8f363fbe74f58fbc1"
+        "sha256": "8bb83c1864f39644137eb25358317ccd1d9c322e2679491956433d44312671f1"
       },
       {
         "path": "modules/assets/menu/fade_icon.png",
@@ -178,8 +178,8 @@
       {
         "path": "modules/assets/menu/fade_icon.png.import",
         "target": "Jogo/modules/assets/menu/fade_icon.png.import",
-        "size": 1056,
-        "sha256": "ad076e214715003e2bcf04031dc35c3c574af1bdd2f7bfe9737956703a77f3ea"
+        "size": 1055,
+        "sha256": "5899847854e6239bd831c4678eb29e3808bad72d302f849c17347f587328d50e"
       },
       {
         "path": "modules/assets/menu/frag1_icon.png",
@@ -191,7 +191,7 @@
         "path": "modules/assets/menu/frag1_icon.png.import",
         "target": "Jogo/modules/assets/menu/frag1_icon.png.import",
         "size": 1059,
-        "sha256": "22b455ca3e1b8feb0be395fd1e8806a7f78b7a998043dce14986bea320075dae"
+        "sha256": "23b4b246d4d3ba21ba29a28ccced7f308401d9a8ea3e8931c47e987665f5fcc9"
       },
       {
         "path": "modules/assets/menu/frag2_icon.png",
@@ -203,7 +203,7 @@
         "path": "modules/assets/menu/frag2_icon.png.import",
         "target": "Jogo/modules/assets/menu/frag2_icon.png.import",
         "size": 1059,
-        "sha256": "c34f2c39dcfffc4eabd7b0e6d0a163cfd91c43b1ca9f2c4ad85a7212fdc80e32"
+        "sha256": "a10bee0da288477a9b6e383ae657084e9166d0d52a87d9ab1d86a407ec2eb8e0"
       },
       {
         "path": "modules/assets/menu/frag3_icon.png",
@@ -215,7 +215,7 @@
         "path": "modules/assets/menu/frag3_icon.png.import",
         "target": "Jogo/modules/assets/menu/frag3_icon.png.import",
         "size": 1059,
-        "sha256": "f74cf6b10e52509c14e5c81839f105efa78bcc5fb3773df7d062e1876e74a402"
+        "sha256": "f4f0c3fd59b6016c2c4d8de34bb9f6775a932bd0015ec18fe62eab3e790125d8"
       },
       {
         "path": "modules/assets/menu/frag4_icon.png",
@@ -227,7 +227,7 @@
         "path": "modules/assets/menu/frag4_icon.png.import",
         "target": "Jogo/modules/assets/menu/frag4_icon.png.import",
         "size": 1059,
-        "sha256": "79f4ef8daef143503f5d2d87543390d20268f33d3bf5e87767a525267b286e7f"
+        "sha256": "302144bd4674c7e88a757a91ceaccd0d057ce7f480451314efea1bebf00d5d81"
       },
       {
         "path": "modules/assets/menu/frag5_icon.png",
@@ -238,8 +238,8 @@
       {
         "path": "modules/assets/menu/frag5_icon.png.import",
         "target": "Jogo/modules/assets/menu/frag5_icon.png.import",
-        "size": 1058,
-        "sha256": "23b7aa02a9d35f173bd66b3b279e639fb316ee8adf0a3ce6b687746551f99572"
+        "size": 1059,
+        "sha256": "1c3df68e41ab61cadf7c2e054535052b6ca3642ed7d1a8fdf10b97846ceeb743"
       },
       {
         "path": "modules/assets/menu/frag6_icon.png",
@@ -251,7 +251,7 @@
         "path": "modules/assets/menu/frag6_icon.png.import",
         "target": "Jogo/modules/assets/menu/frag6_icon.png.import",
         "size": 1059,
-        "sha256": "d06302f40dd1147d72aa3581bb47c5f1646198a30347d1ea5aacf1207a42392c"
+        "sha256": "9fc4a64b6c2313b7d17581a0bf08b764ed7ae0e7953d8ea7385250936c59d83b"
       },
       {
         "path": "modules/assets/menu/opcoes_escuro_icon.png",
@@ -263,7 +263,7 @@
         "path": "modules/assets/menu/opcoes_escuro_icon.png.import",
         "target": "Jogo/modules/assets/menu/opcoes_escuro_icon.png.import",
         "size": 1083,
-        "sha256": "911db0359a09e5e47da505a035e5af1f29c50e46070640bd27b4ca7926481d6e"
+        "sha256": "77e0686d18a007cc694e586caa57eeb0b2e748031f0b13b3ea7179ff8120a77c"
       },
       {
         "path": "modules/assets/menu/ornamento2_icon.png",
@@ -275,7 +275,7 @@
         "path": "modules/assets/menu/ornamento2_icon.png.import",
         "target": "Jogo/modules/assets/menu/ornamento2_icon.png.import",
         "size": 1074,
-        "sha256": "e829629da9d527eaacaa809f7d36223e186cb4076062b0ef3501c8d5e024d953"
+        "sha256": "f1c19ee08b91a287fb5b1214aef8312ed8ce68618ebcc88a931f9eeda5d5d556"
       },
       {
         "path": "modules/assets/menu/ornamento_icon.png",
@@ -286,8 +286,8 @@
       {
         "path": "modules/assets/menu/ornamento_icon.png.import",
         "target": "Jogo/modules/assets/menu/ornamento_icon.png.import",
-        "size": 1071,
-        "sha256": "5f34ab6ca28bf5cf7a74d0efd5e71febe46cb11109e56b7343435f11ce2b8fe6"
+        "size": 1070,
+        "sha256": "060483f752ed46af329ec85b5604bf4c5969892c51df74c43ff2cc97a98fe7d1"
       },
       {
         "path": "modules/assets/menu/passando_mouse.wav",
@@ -298,8 +298,8 @@
       {
         "path": "modules/assets/menu/passando_mouse.wav.import",
         "target": "Jogo/modules/assets/menu/passando_mouse.wav.import",
-        "size": 520,
-        "sha256": "c9233e5e6c11aaf590cc496df6deb4b6088b3d890da8c36f7e0e7c8c7cb8c4f5"
+        "size": 519,
+        "sha256": "efad3b5dded8f1067b1f776af8fc7fef66be7e675a97332a38ded2be623837a3"
       },
       {
         "path": "modules/assets/menu/slider_icon.png",
@@ -311,7 +311,7 @@
         "path": "modules/assets/menu/slider_icon.png.import",
         "target": "Jogo/modules/assets/menu/slider_icon.png.import",
         "size": 1062,
-        "sha256": "cf64337cc6863ae166c96c3cb726b0c4054551b24317ef8a6737316211c2daf9"
+        "sha256": "bacf0d273e84ce037bf77f85071b33467b36be9013dd5594d2c65cdabe97aba2"
       },
       {
         "path": "modules/assets/personagem.png",
@@ -323,19 +323,19 @@
         "path": "modules/assets/personagem.png.import",
         "target": "Jogo/modules/assets/personagem.png.import",
         "size": 1053,
-        "sha256": "900eca732f1927c751f5c0fd43f9ccbd94924813c71e653ecc094c3632963221"
+        "sha256": "fc1ccdce243d127ae42e3e138fa4149160b5b1847a27342673e3e58c531b9401"
       },
       {
         "path": "modules/assets/tela_launcher.png",
         "target": "Jogo/modules/assets/tela_launcher.png",
         "size": 3096,
-        "sha256": "f25bd98f467a0904f02e7d54ef7ba90348076452fb0cb32234852ea080a34f03"
+        "sha256": "78ae73a1bf4bc30aec59cfdcb7b9b354d8c7f093effe7538d59ffa884bc19bd2"
       },
       {
         "path": "modules/assets/tela_launcher.png.import",
         "target": "Jogo/modules/assets/tela_launcher.png.import",
-        "size": 1063,
-        "sha256": "0a76c6c209154c2df273dc768b411c31380289274ed66d1c0f698f96f8fd4c3c"
+        "size": 1062,
+        "sha256": "a8a34151a8990223f3b8c2448063b6c5493c07687c103c4b7fd12eae2370ac00"
       },
       {
         "path": "modules/scenes/Game.scene.json",
@@ -352,20 +352,20 @@
       {
         "path": "modules/scripts/game.gd.uid",
         "target": "Jogo/modules/scripts/game.gd.uid",
-        "size": 20,
-        "sha256": "2c7ccbe70fdc717428e17ed57244801b8755996033de6e476ae289a5a270fcf5"
+        "size": 19,
+        "sha256": "528b67fc25b60ad934ea03688978f43f79c979d8b5fe5020af5f83aef880a568"
       },
       {
         "path": "modules/scripts/menu.gd",
         "target": "Jogo/modules/scripts/menu.gd",
-        "size": 30499,
-        "sha256": "c71252cfe75a16ef803842dcf7f34954de90064413833b0fdd4577bf7576b1c7"
+        "size": 32277,
+        "sha256": "4ec4dda6b6d4dd98834789d55940aa566b2b765583a73f68c8211a644d8832cc"
       },
       {
         "path": "modules/scripts/menu.gd.uid",
         "target": "Jogo/modules/scripts/menu.gd.uid",
-        "size": 20,
-        "sha256": "f90cf0c53792818d31e16c870d1db5f8aea825dd9253bc43bd61d156d61471f0"
+        "size": 19,
+        "sha256": "87fd8ecdbefe1441b3c2949be93634fda9d6cacb6bfb82f95a8ca3c1d2218f49"
       },
       {
         "path": "modules/scripts/player.gd",
@@ -377,35 +377,35 @@
         "path": "modules/scripts/player.gd.uid",
         "target": "Jogo/modules/scripts/player.gd.uid",
         "size": 20,
-        "sha256": "1d973cae7b639781c0940d17123ac6434550edd7dd853a247ccacc5176105d9d"
+        "sha256": "14e0af9a380dc2db6079af1de7deb7adf04459f8013a56139736718982cbdbc3"
       },
       {
         "path": "versao.txt",
         "target": "Jogo/versao.txt",
         "size": 6,
-        "sha256": "30f4611383aa30a15753789f40effde81332f2f8714e6d3b2940bf0fc4592377"
+        "sha256": "bb59919018ee76482c23f1ce44219ce4c9c6393c65ef0ddae40d32d79d413bb5"
       }
     ],
-    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.0-Windows-x64.zip"
+    "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.2-Windows-x64.zip"
   },
   "packages": [
     {
       "id": "core",
-      "file": "Destiny-Bond-Proto-1.9.0-Core-Windows-x64.zip",
-      "size": 37525127,
-      "sha256": "60648d628e8f8a301b51137dfad18043381bc581e5b80000f4d9172a1e8aeb47",
+      "file": "Destiny-Bond-Proto-1.9.2-Core-Windows-x64.zip",
+      "size": 37525132,
+      "sha256": "7bb86999e3bb25fac5a5d2a4a45dfa73e90f50abd5ac067f0ed229e6f152fe2c",
       "files": [
         {
-          "path": "Destiny_Bond_Proto_1.9.0.exe",
-          "target": "Jogo/Destiny_Bond_Proto_1.9.0.exe",
+          "path": "Destiny_Bond_Proto_1.9.2.exe",
+          "target": "Jogo/Destiny_Bond_Proto_1.9.2.exe",
           "size": 104490496,
-          "sha256": "23c66c97a64fe092a17cff950f21ba8addf21f6b851fbe3b7446274811b273b4"
+          "sha256": "51291f5ee90e7c736158d20018c43b361db12f9c9bafb426c4aacd3258d6a48c"
         },
         {
-          "path": "Destiny_Bond_Proto_1.9.0.pck",
-          "target": "Jogo/Destiny_Bond_Proto_1.9.0.pck",
+          "path": "Destiny_Bond_Proto_1.9.2.pck",
+          "target": "Jogo/Destiny_Bond_Proto_1.9.2.pck",
           "size": 146184,
-          "sha256": "9f67aa2edf61934e72c6bacc3728cbde7ce604e3736d5edf824de46895255346"
+          "sha256": "77abc2b1abd31cd94463f172ebc01e64d07a86f2df9478d4fb157298889c372e"
         },
         {
           "path": "modules/SCENES_FORMAT.txt",
@@ -417,16 +417,16 @@
           "path": "versao.txt",
           "target": "Jogo/versao.txt",
           "size": 6,
-          "sha256": "30f4611383aa30a15753789f40effde81332f2f8714e6d3b2940bf0fc4592377"
+          "sha256": "bb59919018ee76482c23f1ce44219ce4c9c6393c65ef0ddae40d32d79d413bb5"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.0-Core-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.2-Core-Windows-x64.zip"
     },
     {
       "id": "assets",
-      "file": "Destiny-Bond-Proto-1.9.0-Assets-Windows-x64.zip",
-      "size": 8187344,
-      "sha256": "34966c57e1ecacecfdbc78d353b2ec57c74745a2aac3e41e111709625016336e",
+      "file": "Destiny-Bond-Proto-1.9.2-Assets-Windows-x64.zip",
+      "size": 8187334,
+      "sha256": "6806fb0bebe1bade52024581cf7b6d3a32dd8d6e2dac82e8e643ee27c2021dbd",
       "files": [
         {
           "path": "modules/assets/PixelifySans.ttf",
@@ -438,19 +438,19 @@
           "path": "modules/assets/PixelifySans.ttf.import",
           "target": "Jogo/modules/assets/PixelifySans.ttf.import",
           "size": 776,
-          "sha256": "3ad375224aff3f93e6aef96c1ceabfd1d3b7356af2e43a00dc021bb4ad08a771"
+          "sha256": "e08be3e392c3258bf5480cf592f60330ecc5d16820fdab4b99a4b7f3d11cd829"
         },
         {
           "path": "modules/assets/bloco_colisao.png",
           "target": "Jogo/modules/assets/bloco_colisao.png",
           "size": 5144,
-          "sha256": "5d825377a976f001f0b14738eabf7623bb79e5dc978877c6a6e39b98b0d39471"
+          "sha256": "cce35453ea96a107d8131b49bbeb411edc53f19df331e2c147ff82b11a76e5cf"
         },
         {
           "path": "modules/assets/bloco_colisao.png.import",
           "target": "Jogo/modules/assets/bloco_colisao.png.import",
           "size": 1063,
-          "sha256": "0a018d62fc035e8dec571e390409f7427c303c05955bcbf78b78502627d323d4"
+          "sha256": "42bded07b1efb59e80e1e8580c970e0f7dd4ede973f7c096fba2a80e5aafb0ea"
         },
         {
           "path": "modules/assets/botao_iniciar.png",
@@ -462,19 +462,19 @@
           "path": "modules/assets/botao_iniciar.png.import",
           "target": "Jogo/modules/assets/botao_iniciar.png.import",
           "size": 1063,
-          "sha256": "7265ea5f88c6f80e00165e808acef0a85626543a1f32e758638abf6cd03647da"
+          "sha256": "f65f286357a866797e3f3eab36cdff5450172ca260e0ef03064e8907179e77f1"
         },
         {
           "path": "modules/assets/mapa.png",
           "target": "Jogo/modules/assets/mapa.png",
           "size": 4295,
-          "sha256": "5c7e9b8613679523b2b0c4a80f7814c5c26fda1ca416ec1881deb1a419f7b0c1"
+          "sha256": "77509318b57b5e56afe9cd0574c055041e1500fece7ae8d81738f1ce17f1532f"
         },
         {
           "path": "modules/assets/mapa.png.import",
           "target": "Jogo/modules/assets/mapa.png.import",
           "size": 1036,
-          "sha256": "24944e435d562fe763644f54644da951b6969f169e7086b05f63125e28a7182c"
+          "sha256": "bf1ddf656fa4792f5a194ebb85746d5be9d60793c51bcd35fedcd939a12d1035"
         },
         {
           "path": "modules/assets/menu/DB_logo_icon.png",
@@ -485,8 +485,8 @@
         {
           "path": "modules/assets/menu/DB_logo_icon.png.import",
           "target": "Jogo/modules/assets/menu/DB_logo_icon.png.import",
-          "size": 1065,
-          "sha256": "cfcd118be10fa3ad899d274ce13dd22b62a2a0e56957221d7ed9074dd4c80c9d"
+          "size": 1064,
+          "sha256": "423750cb579c35525a9bb4293061d71b583fc491c4b47001d5e669695fe80619"
         },
         {
           "path": "modules/assets/menu/bola_slider_icon.png",
@@ -498,7 +498,7 @@
           "path": "modules/assets/menu/bola_slider_icon.png.import",
           "target": "Jogo/modules/assets/menu/bola_slider_icon.png.import",
           "size": 1076,
-          "sha256": "54aef2770a1c7bd4db5988e1a8f623aabfae10d27a3942d9652714733d800606"
+          "sha256": "39a999ff596c3da1795407aff624d32affdf9d2a73ee141dd30a47de0b9fbd2f"
         },
         {
           "path": "modules/assets/menu/bola_slider_icon_scaled.png",
@@ -509,8 +509,8 @@
         {
           "path": "modules/assets/menu/bola_slider_icon_scaled.png.import",
           "target": "Jogo/modules/assets/menu/bola_slider_icon_scaled.png.import",
-          "size": 1098,
-          "sha256": "61b9c81aa517a9b695e83b90e76783d2f34c00908567328e172b510f52e3115c"
+          "size": 1097,
+          "sha256": "da19213e34741144f3ef3f3842edab8d860f8fdb7e4a42c8558d7b3c0a4cdf36"
         },
         {
           "path": "modules/assets/menu/botao_icon.png",
@@ -522,7 +522,7 @@
           "path": "modules/assets/menu/botao_icon.png.import",
           "target": "Jogo/modules/assets/menu/botao_icon.png.import",
           "size": 1059,
-          "sha256": "ef0e48c75c278cf6120ecf47e2ec437cb435940e90c33ec6c6080dea14d38ed0"
+          "sha256": "8bad63ec64e1e5049242043d4b7c2265cc232f0d7a8c1501e8c1bf3dd19aded4"
         },
         {
           "path": "modules/assets/menu/clicando.wav",
@@ -533,8 +533,8 @@
         {
           "path": "modules/assets/menu/clicando.wav.import",
           "target": "Jogo/modules/assets/menu/clicando.wav.import",
-          "size": 501,
-          "sha256": "dadccdbb80c266f9a5f786ac694a5548fdfbbebf6672e2c588b7336703f12ed1"
+          "size": 502,
+          "sha256": "9c4a80ae96feb36e8682465a95c2a755bb9cd4ad702a0385624ca4864bdb7287"
         },
         {
           "path": "modules/assets/menu/dimensao_d_icon.png",
@@ -545,8 +545,8 @@
         {
           "path": "modules/assets/menu/dimensao_d_icon.png.import",
           "target": "Jogo/modules/assets/menu/dimensao_d_icon.png.import",
-          "size": 1074,
-          "sha256": "a8d11adae9d3e79473f02a4e71489ed7013b6e1af3cba56e46e37875cd3df5f7"
+          "size": 1073,
+          "sha256": "4e3f62263fd4e48a341eca64eefe2cdf7f32972f1bd34b8dfe7b4cb5202b9e83"
         },
         {
           "path": "modules/assets/menu/dimensao_e_icon.png",
@@ -558,7 +558,7 @@
           "path": "modules/assets/menu/dimensao_e_icon.png.import",
           "target": "Jogo/modules/assets/menu/dimensao_e_icon.png.import",
           "size": 1074,
-          "sha256": "ab5e590f1390c5fa56145cbadb88b2b3e213120294280ecbc8b11acde827919f"
+          "sha256": "c76d35dd6de745f4d5d948ca3793d1fb6ae8dce4436b5de2af1e18b5c0a5b8a5"
         },
         {
           "path": "modules/assets/menu/espaco_icon.png",
@@ -570,7 +570,7 @@
           "path": "modules/assets/menu/espaco_icon.png.import",
           "target": "Jogo/modules/assets/menu/espaco_icon.png.import",
           "size": 1062,
-          "sha256": "d0059edad293b45ef5b8d19292dff031e3a49e32385120c8f363fbe74f58fbc1"
+          "sha256": "8bb83c1864f39644137eb25358317ccd1d9c322e2679491956433d44312671f1"
         },
         {
           "path": "modules/assets/menu/fade_icon.png",
@@ -581,8 +581,8 @@
         {
           "path": "modules/assets/menu/fade_icon.png.import",
           "target": "Jogo/modules/assets/menu/fade_icon.png.import",
-          "size": 1056,
-          "sha256": "ad076e214715003e2bcf04031dc35c3c574af1bdd2f7bfe9737956703a77f3ea"
+          "size": 1055,
+          "sha256": "5899847854e6239bd831c4678eb29e3808bad72d302f849c17347f587328d50e"
         },
         {
           "path": "modules/assets/menu/frag1_icon.png",
@@ -594,7 +594,7 @@
           "path": "modules/assets/menu/frag1_icon.png.import",
           "target": "Jogo/modules/assets/menu/frag1_icon.png.import",
           "size": 1059,
-          "sha256": "22b455ca3e1b8feb0be395fd1e8806a7f78b7a998043dce14986bea320075dae"
+          "sha256": "23b4b246d4d3ba21ba29a28ccced7f308401d9a8ea3e8931c47e987665f5fcc9"
         },
         {
           "path": "modules/assets/menu/frag2_icon.png",
@@ -606,7 +606,7 @@
           "path": "modules/assets/menu/frag2_icon.png.import",
           "target": "Jogo/modules/assets/menu/frag2_icon.png.import",
           "size": 1059,
-          "sha256": "c34f2c39dcfffc4eabd7b0e6d0a163cfd91c43b1ca9f2c4ad85a7212fdc80e32"
+          "sha256": "a10bee0da288477a9b6e383ae657084e9166d0d52a87d9ab1d86a407ec2eb8e0"
         },
         {
           "path": "modules/assets/menu/frag3_icon.png",
@@ -618,7 +618,7 @@
           "path": "modules/assets/menu/frag3_icon.png.import",
           "target": "Jogo/modules/assets/menu/frag3_icon.png.import",
           "size": 1059,
-          "sha256": "f74cf6b10e52509c14e5c81839f105efa78bcc5fb3773df7d062e1876e74a402"
+          "sha256": "f4f0c3fd59b6016c2c4d8de34bb9f6775a932bd0015ec18fe62eab3e790125d8"
         },
         {
           "path": "modules/assets/menu/frag4_icon.png",
@@ -630,7 +630,7 @@
           "path": "modules/assets/menu/frag4_icon.png.import",
           "target": "Jogo/modules/assets/menu/frag4_icon.png.import",
           "size": 1059,
-          "sha256": "79f4ef8daef143503f5d2d87543390d20268f33d3bf5e87767a525267b286e7f"
+          "sha256": "302144bd4674c7e88a757a91ceaccd0d057ce7f480451314efea1bebf00d5d81"
         },
         {
           "path": "modules/assets/menu/frag5_icon.png",
@@ -641,8 +641,8 @@
         {
           "path": "modules/assets/menu/frag5_icon.png.import",
           "target": "Jogo/modules/assets/menu/frag5_icon.png.import",
-          "size": 1058,
-          "sha256": "23b7aa02a9d35f173bd66b3b279e639fb316ee8adf0a3ce6b687746551f99572"
+          "size": 1059,
+          "sha256": "1c3df68e41ab61cadf7c2e054535052b6ca3642ed7d1a8fdf10b97846ceeb743"
         },
         {
           "path": "modules/assets/menu/frag6_icon.png",
@@ -654,7 +654,7 @@
           "path": "modules/assets/menu/frag6_icon.png.import",
           "target": "Jogo/modules/assets/menu/frag6_icon.png.import",
           "size": 1059,
-          "sha256": "d06302f40dd1147d72aa3581bb47c5f1646198a30347d1ea5aacf1207a42392c"
+          "sha256": "9fc4a64b6c2313b7d17581a0bf08b764ed7ae0e7953d8ea7385250936c59d83b"
         },
         {
           "path": "modules/assets/menu/opcoes_escuro_icon.png",
@@ -666,7 +666,7 @@
           "path": "modules/assets/menu/opcoes_escuro_icon.png.import",
           "target": "Jogo/modules/assets/menu/opcoes_escuro_icon.png.import",
           "size": 1083,
-          "sha256": "911db0359a09e5e47da505a035e5af1f29c50e46070640bd27b4ca7926481d6e"
+          "sha256": "77e0686d18a007cc694e586caa57eeb0b2e748031f0b13b3ea7179ff8120a77c"
         },
         {
           "path": "modules/assets/menu/ornamento2_icon.png",
@@ -678,7 +678,7 @@
           "path": "modules/assets/menu/ornamento2_icon.png.import",
           "target": "Jogo/modules/assets/menu/ornamento2_icon.png.import",
           "size": 1074,
-          "sha256": "e829629da9d527eaacaa809f7d36223e186cb4076062b0ef3501c8d5e024d953"
+          "sha256": "f1c19ee08b91a287fb5b1214aef8312ed8ce68618ebcc88a931f9eeda5d5d556"
         },
         {
           "path": "modules/assets/menu/ornamento_icon.png",
@@ -689,8 +689,8 @@
         {
           "path": "modules/assets/menu/ornamento_icon.png.import",
           "target": "Jogo/modules/assets/menu/ornamento_icon.png.import",
-          "size": 1071,
-          "sha256": "5f34ab6ca28bf5cf7a74d0efd5e71febe46cb11109e56b7343435f11ce2b8fe6"
+          "size": 1070,
+          "sha256": "060483f752ed46af329ec85b5604bf4c5969892c51df74c43ff2cc97a98fe7d1"
         },
         {
           "path": "modules/assets/menu/passando_mouse.wav",
@@ -701,8 +701,8 @@
         {
           "path": "modules/assets/menu/passando_mouse.wav.import",
           "target": "Jogo/modules/assets/menu/passando_mouse.wav.import",
-          "size": 520,
-          "sha256": "c9233e5e6c11aaf590cc496df6deb4b6088b3d890da8c36f7e0e7c8c7cb8c4f5"
+          "size": 519,
+          "sha256": "efad3b5dded8f1067b1f776af8fc7fef66be7e675a97332a38ded2be623837a3"
         },
         {
           "path": "modules/assets/menu/slider_icon.png",
@@ -714,7 +714,7 @@
           "path": "modules/assets/menu/slider_icon.png.import",
           "target": "Jogo/modules/assets/menu/slider_icon.png.import",
           "size": 1062,
-          "sha256": "cf64337cc6863ae166c96c3cb726b0c4054551b24317ef8a6737316211c2daf9"
+          "sha256": "bacf0d273e84ce037bf77f85071b33467b36be9013dd5594d2c65cdabe97aba2"
         },
         {
           "path": "modules/assets/personagem.png",
@@ -726,28 +726,28 @@
           "path": "modules/assets/personagem.png.import",
           "target": "Jogo/modules/assets/personagem.png.import",
           "size": 1053,
-          "sha256": "900eca732f1927c751f5c0fd43f9ccbd94924813c71e653ecc094c3632963221"
+          "sha256": "fc1ccdce243d127ae42e3e138fa4149160b5b1847a27342673e3e58c531b9401"
         },
         {
           "path": "modules/assets/tela_launcher.png",
           "target": "Jogo/modules/assets/tela_launcher.png",
           "size": 3096,
-          "sha256": "f25bd98f467a0904f02e7d54ef7ba90348076452fb0cb32234852ea080a34f03"
+          "sha256": "78ae73a1bf4bc30aec59cfdcb7b9b354d8c7f093effe7538d59ffa884bc19bd2"
         },
         {
           "path": "modules/assets/tela_launcher.png.import",
           "target": "Jogo/modules/assets/tela_launcher.png.import",
-          "size": 1063,
-          "sha256": "0a76c6c209154c2df273dc768b411c31380289274ed66d1c0f698f96f8fd4c3c"
+          "size": 1062,
+          "sha256": "a8a34151a8990223f3b8c2448063b6c5493c07687c103c4b7fd12eae2370ac00"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.0-Assets-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.2-Assets-Windows-x64.zip"
     },
     {
       "id": "scripts",
-      "file": "Destiny-Bond-Proto-1.9.0-Scripts-Windows-x64.zip",
-      "size": 10568,
-      "sha256": "a5e36d33e995338e4d0688f32410ad6b00392a5a0d6e20724bd81de140efa739",
+      "file": "Destiny-Bond-Proto-1.9.2-Scripts-Windows-x64.zip",
+      "size": 10748,
+      "sha256": "47d3af74bd39bbebaffc58b7213f172c605b6c8c7a3564f4d48cd5d4a9f52e6c",
       "files": [
         {
           "path": "modules/scripts/game.gd",
@@ -758,20 +758,20 @@
         {
           "path": "modules/scripts/game.gd.uid",
           "target": "Jogo/modules/scripts/game.gd.uid",
-          "size": 20,
-          "sha256": "2c7ccbe70fdc717428e17ed57244801b8755996033de6e476ae289a5a270fcf5"
+          "size": 19,
+          "sha256": "528b67fc25b60ad934ea03688978f43f79c979d8b5fe5020af5f83aef880a568"
         },
         {
           "path": "modules/scripts/menu.gd",
           "target": "Jogo/modules/scripts/menu.gd",
-          "size": 30499,
-          "sha256": "c71252cfe75a16ef803842dcf7f34954de90064413833b0fdd4577bf7576b1c7"
+          "size": 32277,
+          "sha256": "4ec4dda6b6d4dd98834789d55940aa566b2b765583a73f68c8211a644d8832cc"
         },
         {
           "path": "modules/scripts/menu.gd.uid",
           "target": "Jogo/modules/scripts/menu.gd.uid",
-          "size": 20,
-          "sha256": "f90cf0c53792818d31e16c870d1db5f8aea825dd9253bc43bd61d156d61471f0"
+          "size": 19,
+          "sha256": "87fd8ecdbefe1441b3c2949be93634fda9d6cacb6bfb82f95a8ca3c1d2218f49"
         },
         {
           "path": "modules/scripts/player.gd",
@@ -783,16 +783,16 @@
           "path": "modules/scripts/player.gd.uid",
           "target": "Jogo/modules/scripts/player.gd.uid",
           "size": 20,
-          "sha256": "1d973cae7b639781c0940d17123ac6434550edd7dd853a247ccacc5176105d9d"
+          "sha256": "14e0af9a380dc2db6079af1de7deb7adf04459f8013a56139736718982cbdbc3"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.0-Scripts-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.2-Scripts-Windows-x64.zip"
     },
     {
       "id": "scenes",
-      "file": "Destiny-Bond-Proto-1.9.0-Scenes-Windows-x64.zip",
+      "file": "Destiny-Bond-Proto-1.9.2-Scenes-Windows-x64.zip",
       "size": 235,
-      "sha256": "0eb5ff972a6514899875bcd00c6214d1ac15c5210dc4fcc37d8a8450640c9148",
+      "sha256": "2dbb9d1519cc855981b8d9e9bbfa877678e8b8b663c321b5ac2e9d17d6b91605",
       "files": [
         {
           "path": "modules/scenes/Game.scene.json",
@@ -801,21 +801,21 @@
           "sha256": "6720d1a7c27e1ca237bb0f861b6ff404dbfe87bb5dd7bfde94005dd3a0d6bd6b"
         }
       ],
-      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.0-Scenes-Windows-x64.zip"
+      "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Proto-1.9.2-Scenes-Windows-x64.zip"
     }
   ],
   "files": [
     {
-      "path": "Destiny_Bond_Proto_1.9.0.exe",
-      "target": "Jogo/Destiny_Bond_Proto_1.9.0.exe",
+      "path": "Destiny_Bond_Proto_1.9.2.exe",
+      "target": "Jogo/Destiny_Bond_Proto_1.9.2.exe",
       "size": 104490496,
-      "sha256": "23c66c97a64fe092a17cff950f21ba8addf21f6b851fbe3b7446274811b273b4"
+      "sha256": "51291f5ee90e7c736158d20018c43b361db12f9c9bafb426c4aacd3258d6a48c"
     },
     {
-      "path": "Destiny_Bond_Proto_1.9.0.pck",
-      "target": "Jogo/Destiny_Bond_Proto_1.9.0.pck",
+      "path": "Destiny_Bond_Proto_1.9.2.pck",
+      "target": "Jogo/Destiny_Bond_Proto_1.9.2.pck",
       "size": 146184,
-      "sha256": "9f67aa2edf61934e72c6bacc3728cbde7ce604e3736d5edf824de46895255346"
+      "sha256": "77abc2b1abd31cd94463f172ebc01e64d07a86f2df9478d4fb157298889c372e"
     },
     {
       "path": "modules/SCENES_FORMAT.txt",
@@ -833,19 +833,19 @@
       "path": "modules/assets/PixelifySans.ttf.import",
       "target": "Jogo/modules/assets/PixelifySans.ttf.import",
       "size": 776,
-      "sha256": "3ad375224aff3f93e6aef96c1ceabfd1d3b7356af2e43a00dc021bb4ad08a771"
+      "sha256": "e08be3e392c3258bf5480cf592f60330ecc5d16820fdab4b99a4b7f3d11cd829"
     },
     {
       "path": "modules/assets/bloco_colisao.png",
       "target": "Jogo/modules/assets/bloco_colisao.png",
       "size": 5144,
-      "sha256": "5d825377a976f001f0b14738eabf7623bb79e5dc978877c6a6e39b98b0d39471"
+      "sha256": "cce35453ea96a107d8131b49bbeb411edc53f19df331e2c147ff82b11a76e5cf"
     },
     {
       "path": "modules/assets/bloco_colisao.png.import",
       "target": "Jogo/modules/assets/bloco_colisao.png.import",
       "size": 1063,
-      "sha256": "0a018d62fc035e8dec571e390409f7427c303c05955bcbf78b78502627d323d4"
+      "sha256": "42bded07b1efb59e80e1e8580c970e0f7dd4ede973f7c096fba2a80e5aafb0ea"
     },
     {
       "path": "modules/assets/botao_iniciar.png",
@@ -857,19 +857,19 @@
       "path": "modules/assets/botao_iniciar.png.import",
       "target": "Jogo/modules/assets/botao_iniciar.png.import",
       "size": 1063,
-      "sha256": "7265ea5f88c6f80e00165e808acef0a85626543a1f32e758638abf6cd03647da"
+      "sha256": "f65f286357a866797e3f3eab36cdff5450172ca260e0ef03064e8907179e77f1"
     },
     {
       "path": "modules/assets/mapa.png",
       "target": "Jogo/modules/assets/mapa.png",
       "size": 4295,
-      "sha256": "5c7e9b8613679523b2b0c4a80f7814c5c26fda1ca416ec1881deb1a419f7b0c1"
+      "sha256": "77509318b57b5e56afe9cd0574c055041e1500fece7ae8d81738f1ce17f1532f"
     },
     {
       "path": "modules/assets/mapa.png.import",
       "target": "Jogo/modules/assets/mapa.png.import",
       "size": 1036,
-      "sha256": "24944e435d562fe763644f54644da951b6969f169e7086b05f63125e28a7182c"
+      "sha256": "bf1ddf656fa4792f5a194ebb85746d5be9d60793c51bcd35fedcd939a12d1035"
     },
     {
       "path": "modules/assets/menu/DB_logo_icon.png",
@@ -880,8 +880,8 @@
     {
       "path": "modules/assets/menu/DB_logo_icon.png.import",
       "target": "Jogo/modules/assets/menu/DB_logo_icon.png.import",
-      "size": 1065,
-      "sha256": "cfcd118be10fa3ad899d274ce13dd22b62a2a0e56957221d7ed9074dd4c80c9d"
+      "size": 1064,
+      "sha256": "423750cb579c35525a9bb4293061d71b583fc491c4b47001d5e669695fe80619"
     },
     {
       "path": "modules/assets/menu/bola_slider_icon.png",
@@ -893,7 +893,7 @@
       "path": "modules/assets/menu/bola_slider_icon.png.import",
       "target": "Jogo/modules/assets/menu/bola_slider_icon.png.import",
       "size": 1076,
-      "sha256": "54aef2770a1c7bd4db5988e1a8f623aabfae10d27a3942d9652714733d800606"
+      "sha256": "39a999ff596c3da1795407aff624d32affdf9d2a73ee141dd30a47de0b9fbd2f"
     },
     {
       "path": "modules/assets/menu/bola_slider_icon_scaled.png",
@@ -904,8 +904,8 @@
     {
       "path": "modules/assets/menu/bola_slider_icon_scaled.png.import",
       "target": "Jogo/modules/assets/menu/bola_slider_icon_scaled.png.import",
-      "size": 1098,
-      "sha256": "61b9c81aa517a9b695e83b90e76783d2f34c00908567328e172b510f52e3115c"
+      "size": 1097,
+      "sha256": "da19213e34741144f3ef3f3842edab8d860f8fdb7e4a42c8558d7b3c0a4cdf36"
     },
     {
       "path": "modules/assets/menu/botao_icon.png",
@@ -917,7 +917,7 @@
       "path": "modules/assets/menu/botao_icon.png.import",
       "target": "Jogo/modules/assets/menu/botao_icon.png.import",
       "size": 1059,
-      "sha256": "ef0e48c75c278cf6120ecf47e2ec437cb435940e90c33ec6c6080dea14d38ed0"
+      "sha256": "8bad63ec64e1e5049242043d4b7c2265cc232f0d7a8c1501e8c1bf3dd19aded4"
     },
     {
       "path": "modules/assets/menu/clicando.wav",
@@ -928,8 +928,8 @@
     {
       "path": "modules/assets/menu/clicando.wav.import",
       "target": "Jogo/modules/assets/menu/clicando.wav.import",
-      "size": 501,
-      "sha256": "dadccdbb80c266f9a5f786ac694a5548fdfbbebf6672e2c588b7336703f12ed1"
+      "size": 502,
+      "sha256": "9c4a80ae96feb36e8682465a95c2a755bb9cd4ad702a0385624ca4864bdb7287"
     },
     {
       "path": "modules/assets/menu/dimensao_d_icon.png",
@@ -940,8 +940,8 @@
     {
       "path": "modules/assets/menu/dimensao_d_icon.png.import",
       "target": "Jogo/modules/assets/menu/dimensao_d_icon.png.import",
-      "size": 1074,
-      "sha256": "a8d11adae9d3e79473f02a4e71489ed7013b6e1af3cba56e46e37875cd3df5f7"
+      "size": 1073,
+      "sha256": "4e3f62263fd4e48a341eca64eefe2cdf7f32972f1bd34b8dfe7b4cb5202b9e83"
     },
     {
       "path": "modules/assets/menu/dimensao_e_icon.png",
@@ -953,7 +953,7 @@
       "path": "modules/assets/menu/dimensao_e_icon.png.import",
       "target": "Jogo/modules/assets/menu/dimensao_e_icon.png.import",
       "size": 1074,
-      "sha256": "ab5e590f1390c5fa56145cbadb88b2b3e213120294280ecbc8b11acde827919f"
+      "sha256": "c76d35dd6de745f4d5d948ca3793d1fb6ae8dce4436b5de2af1e18b5c0a5b8a5"
     },
     {
       "path": "modules/assets/menu/espaco_icon.png",
@@ -965,7 +965,7 @@
       "path": "modules/assets/menu/espaco_icon.png.import",
       "target": "Jogo/modules/assets/menu/espaco_icon.png.import",
       "size": 1062,
-      "sha256": "d0059edad293b45ef5b8d19292dff031e3a49e32385120c8f363fbe74f58fbc1"
+      "sha256": "8bb83c1864f39644137eb25358317ccd1d9c322e2679491956433d44312671f1"
     },
     {
       "path": "modules/assets/menu/fade_icon.png",
@@ -976,8 +976,8 @@
     {
       "path": "modules/assets/menu/fade_icon.png.import",
       "target": "Jogo/modules/assets/menu/fade_icon.png.import",
-      "size": 1056,
-      "sha256": "ad076e214715003e2bcf04031dc35c3c574af1bdd2f7bfe9737956703a77f3ea"
+      "size": 1055,
+      "sha256": "5899847854e6239bd831c4678eb29e3808bad72d302f849c17347f587328d50e"
     },
     {
       "path": "modules/assets/menu/frag1_icon.png",
@@ -989,7 +989,7 @@
       "path": "modules/assets/menu/frag1_icon.png.import",
       "target": "Jogo/modules/assets/menu/frag1_icon.png.import",
       "size": 1059,
-      "sha256": "22b455ca3e1b8feb0be395fd1e8806a7f78b7a998043dce14986bea320075dae"
+      "sha256": "23b4b246d4d3ba21ba29a28ccced7f308401d9a8ea3e8931c47e987665f5fcc9"
     },
     {
       "path": "modules/assets/menu/frag2_icon.png",
@@ -1001,7 +1001,7 @@
       "path": "modules/assets/menu/frag2_icon.png.import",
       "target": "Jogo/modules/assets/menu/frag2_icon.png.import",
       "size": 1059,
-      "sha256": "c34f2c39dcfffc4eabd7b0e6d0a163cfd91c43b1ca9f2c4ad85a7212fdc80e32"
+      "sha256": "a10bee0da288477a9b6e383ae657084e9166d0d52a87d9ab1d86a407ec2eb8e0"
     },
     {
       "path": "modules/assets/menu/frag3_icon.png",
@@ -1013,7 +1013,7 @@
       "path": "modules/assets/menu/frag3_icon.png.import",
       "target": "Jogo/modules/assets/menu/frag3_icon.png.import",
       "size": 1059,
-      "sha256": "f74cf6b10e52509c14e5c81839f105efa78bcc5fb3773df7d062e1876e74a402"
+      "sha256": "f4f0c3fd59b6016c2c4d8de34bb9f6775a932bd0015ec18fe62eab3e790125d8"
     },
     {
       "path": "modules/assets/menu/frag4_icon.png",
@@ -1025,7 +1025,7 @@
       "path": "modules/assets/menu/frag4_icon.png.import",
       "target": "Jogo/modules/assets/menu/frag4_icon.png.import",
       "size": 1059,
-      "sha256": "79f4ef8daef143503f5d2d87543390d20268f33d3bf5e87767a525267b286e7f"
+      "sha256": "302144bd4674c7e88a757a91ceaccd0d057ce7f480451314efea1bebf00d5d81"
     },
     {
       "path": "modules/assets/menu/frag5_icon.png",
@@ -1036,8 +1036,8 @@
     {
       "path": "modules/assets/menu/frag5_icon.png.import",
       "target": "Jogo/modules/assets/menu/frag5_icon.png.import",
-      "size": 1058,
-      "sha256": "23b7aa02a9d35f173bd66b3b279e639fb316ee8adf0a3ce6b687746551f99572"
+      "size": 1059,
+      "sha256": "1c3df68e41ab61cadf7c2e054535052b6ca3642ed7d1a8fdf10b97846ceeb743"
     },
     {
       "path": "modules/assets/menu/frag6_icon.png",
@@ -1049,7 +1049,7 @@
       "path": "modules/assets/menu/frag6_icon.png.import",
       "target": "Jogo/modules/assets/menu/frag6_icon.png.import",
       "size": 1059,
-      "sha256": "d06302f40dd1147d72aa3581bb47c5f1646198a30347d1ea5aacf1207a42392c"
+      "sha256": "9fc4a64b6c2313b7d17581a0bf08b764ed7ae0e7953d8ea7385250936c59d83b"
     },
     {
       "path": "modules/assets/menu/opcoes_escuro_icon.png",
@@ -1061,7 +1061,7 @@
       "path": "modules/assets/menu/opcoes_escuro_icon.png.import",
       "target": "Jogo/modules/assets/menu/opcoes_escuro_icon.png.import",
       "size": 1083,
-      "sha256": "911db0359a09e5e47da505a035e5af1f29c50e46070640bd27b4ca7926481d6e"
+      "sha256": "77e0686d18a007cc694e586caa57eeb0b2e748031f0b13b3ea7179ff8120a77c"
     },
     {
       "path": "modules/assets/menu/ornamento2_icon.png",
@@ -1073,7 +1073,7 @@
       "path": "modules/assets/menu/ornamento2_icon.png.import",
       "target": "Jogo/modules/assets/menu/ornamento2_icon.png.import",
       "size": 1074,
-      "sha256": "e829629da9d527eaacaa809f7d36223e186cb4076062b0ef3501c8d5e024d953"
+      "sha256": "f1c19ee08b91a287fb5b1214aef8312ed8ce68618ebcc88a931f9eeda5d5d556"
     },
     {
       "path": "modules/assets/menu/ornamento_icon.png",
@@ -1084,8 +1084,8 @@
     {
       "path": "modules/assets/menu/ornamento_icon.png.import",
       "target": "Jogo/modules/assets/menu/ornamento_icon.png.import",
-      "size": 1071,
-      "sha256": "5f34ab6ca28bf5cf7a74d0efd5e71febe46cb11109e56b7343435f11ce2b8fe6"
+      "size": 1070,
+      "sha256": "060483f752ed46af329ec85b5604bf4c5969892c51df74c43ff2cc97a98fe7d1"
     },
     {
       "path": "modules/assets/menu/passando_mouse.wav",
@@ -1096,8 +1096,8 @@
     {
       "path": "modules/assets/menu/passando_mouse.wav.import",
       "target": "Jogo/modules/assets/menu/passando_mouse.wav.import",
-      "size": 520,
-      "sha256": "c9233e5e6c11aaf590cc496df6deb4b6088b3d890da8c36f7e0e7c8c7cb8c4f5"
+      "size": 519,
+      "sha256": "efad3b5dded8f1067b1f776af8fc7fef66be7e675a97332a38ded2be623837a3"
     },
     {
       "path": "modules/assets/menu/slider_icon.png",
@@ -1109,7 +1109,7 @@
       "path": "modules/assets/menu/slider_icon.png.import",
       "target": "Jogo/modules/assets/menu/slider_icon.png.import",
       "size": 1062,
-      "sha256": "cf64337cc6863ae166c96c3cb726b0c4054551b24317ef8a6737316211c2daf9"
+      "sha256": "bacf0d273e84ce037bf77f85071b33467b36be9013dd5594d2c65cdabe97aba2"
     },
     {
       "path": "modules/assets/personagem.png",
@@ -1121,19 +1121,19 @@
       "path": "modules/assets/personagem.png.import",
       "target": "Jogo/modules/assets/personagem.png.import",
       "size": 1053,
-      "sha256": "900eca732f1927c751f5c0fd43f9ccbd94924813c71e653ecc094c3632963221"
+      "sha256": "fc1ccdce243d127ae42e3e138fa4149160b5b1847a27342673e3e58c531b9401"
     },
     {
       "path": "modules/assets/tela_launcher.png",
       "target": "Jogo/modules/assets/tela_launcher.png",
       "size": 3096,
-      "sha256": "f25bd98f467a0904f02e7d54ef7ba90348076452fb0cb32234852ea080a34f03"
+      "sha256": "78ae73a1bf4bc30aec59cfdcb7b9b354d8c7f093effe7538d59ffa884bc19bd2"
     },
     {
       "path": "modules/assets/tela_launcher.png.import",
       "target": "Jogo/modules/assets/tela_launcher.png.import",
-      "size": 1063,
-      "sha256": "0a76c6c209154c2df273dc768b411c31380289274ed66d1c0f698f96f8fd4c3c"
+      "size": 1062,
+      "sha256": "a8a34151a8990223f3b8c2448063b6c5493c07687c103c4b7fd12eae2370ac00"
     },
     {
       "path": "modules/scenes/Game.scene.json",
@@ -1150,20 +1150,20 @@
     {
       "path": "modules/scripts/game.gd.uid",
       "target": "Jogo/modules/scripts/game.gd.uid",
-      "size": 20,
-      "sha256": "2c7ccbe70fdc717428e17ed57244801b8755996033de6e476ae289a5a270fcf5"
+      "size": 19,
+      "sha256": "528b67fc25b60ad934ea03688978f43f79c979d8b5fe5020af5f83aef880a568"
     },
     {
       "path": "modules/scripts/menu.gd",
       "target": "Jogo/modules/scripts/menu.gd",
-      "size": 30499,
-      "sha256": "c71252cfe75a16ef803842dcf7f34954de90064413833b0fdd4577bf7576b1c7"
+      "size": 32277,
+      "sha256": "4ec4dda6b6d4dd98834789d55940aa566b2b765583a73f68c8211a644d8832cc"
     },
     {
       "path": "modules/scripts/menu.gd.uid",
       "target": "Jogo/modules/scripts/menu.gd.uid",
-      "size": 20,
-      "sha256": "f90cf0c53792818d31e16c870d1db5f8aea825dd9253bc43bd61d156d61471f0"
+      "size": 19,
+      "sha256": "87fd8ecdbefe1441b3c2949be93634fda9d6cacb6bfb82f95a8ca3c1d2218f49"
     },
     {
       "path": "modules/scripts/player.gd",
@@ -1175,13 +1175,13 @@
       "path": "modules/scripts/player.gd.uid",
       "target": "Jogo/modules/scripts/player.gd.uid",
       "size": 20,
-      "sha256": "1d973cae7b639781c0940d17123ac6434550edd7dd853a247ccacc5176105d9d"
+      "sha256": "14e0af9a380dc2db6079af1de7deb7adf04459f8013a56139736718982cbdbc3"
     },
     {
       "path": "versao.txt",
       "target": "Jogo/versao.txt",
       "size": 6,
-      "sha256": "30f4611383aa30a15753789f40effde81332f2f8714e6d3b2940bf0fc4592377"
+      "sha256": "bb59919018ee76482c23f1ce44219ce4c9c6393c65ef0ddae40d32d79d413bb5"
     }
   ]
 }
