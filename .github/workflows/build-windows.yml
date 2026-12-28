@@ -445,11 +445,11 @@ jobs:
           mkdir -p dist/distribution
           # Reconstroi a pasta de artefatos a partir dos mesmos pacotes já
           # publicados em atualizacao/pacotes, evitando upload vazio.
-          find atualizacao/pacotes -maxdepth 1 -type f -exec cp -f {} dist/distribution/ \\\;
+          cp -f atualizacao/pacotes/* dist/distribution/
           cp -f atualizacao/manifest.json atualizacao/launcher-manifest.json dist/distribution/
           file_count="$(find dist/distribution -maxdepth 1 -type f | wc -l)"
           echo "Arquivos preparados para o artefato: $file_count"
-          find dist/distribution -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
+          find dist/distribution -maxdepth 1 -type f | sort
           test "$file_count" -gt 0
       - name: Upload Windows package artifact
         if: ${{ env.SKIP_BUILD != 'true' }}
