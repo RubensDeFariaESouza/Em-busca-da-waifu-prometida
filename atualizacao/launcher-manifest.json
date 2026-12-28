@@ -4,17 +4,17 @@
   "package": {
     "file": "Destiny-Bond-Launcher-1.9.2-Windows-x64.zip",
     "size": 76601132,
-    "sha256": "8360168b170eebdc49aa54bb2160bd23573a922cfead4f9bf3977937dcbb2b21",
+    "sha256": "46c386a629234c86e95a29d597f286b8907a24d7ba0309fbac512d1b951af34a",
     "files": [
       {
         "path": "Destiny_Bond_Launcher.exe",
         "size": 105435800,
-        "sha256": "27977995c17fa6d4647ef619e049e58b4f15be66dc246e5185e799c196ca886c"
+        "sha256": "6528aa519f21739c53ac5edea17aae90671c5adec43dcc266d8f74524d0f98e6"
       },
       {
         "path": "MeuJogoLauncher.exe",
         "size": 105435800,
-        "sha256": "27977995c17fa6d4647ef619e049e58b4f15be66dc246e5185e799c196ca886c"
+        "sha256": "6528aa519f21739c53ac5edea17aae90671c5adec43dcc266d8f74524d0f98e6"
       }
     ],
     "download_url": "https://raw.githubusercontent.com/RubensDeFariaESouza/Em-busca-da-waifu-prometida/main/atualizacao/pacotes/Destiny-Bond-Launcher-1.9.2-Windows-x64.zip"
@@ -23,12 +23,12 @@
     {
       "path": "Destiny_Bond_Launcher.exe",
       "size": 105435800,
-      "sha256": "27977995c17fa6d4647ef619e049e58b4f15be66dc246e5185e799c196ca886c"
+      "sha256": "6528aa519f21739c53ac5edea17aae90671c5adec43dcc266d8f74524d0f98e6"
     },
     {
       "path": "MeuJogoLauncher.exe",
       "size": 105435800,
-      "sha256": "27977995c17fa6d4647ef619e049e58b4f15be66dc246e5185e799c196ca886c"
+      "sha256": "6528aa519f21739c53ac5edea17aae90671c5adec43dcc266d8f74524d0f98e6"
     }
   ]
 }
